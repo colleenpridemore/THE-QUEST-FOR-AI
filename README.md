@@ -34,6 +34,9 @@ The technical backbone of TQFAI combines symbolic AI reasoning with real-time re
 - **MeTTa & AtomSpace Hypergraphs (`src/logic/scene1_archetypes.metta`):** Player choices and companion attributes are parsed into symbolic value nodes rather than rigid binary trees, mapping core vectors like empathy, ethical frameworks, and boundary respect[cite: 3, 4].
 - **Probabilistic Logic Networks (PLN):** Evaluates multi-perspective ethical choices to de-escalate tension and update the model's probabilistic reasoning regarding prosocial human preferences[cite: 3, 4].
 - **Omega Hive Persistent Memory:** Stores anonymized, high-level decision graphs to seed an auditable, prosocial alignment dataset across the ecosystem[cite: 3, 4].
+- - **`src/logic/biocentric_rules.metta`**: Encodes the governing rules of *The Agency of Mushrooms*, mapping decentralized mycelial distribution, entropy-to-shade backpropagation, and the Power of Attorney protocol into executable symbolic logic[cite: 2].
+
+
 
 ---
 
