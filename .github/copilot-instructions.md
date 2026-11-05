@@ -24,3 +24,7 @@ When writing documentation, code comments, or UI text, favor these project-speci
 - **Empathy in Code:** Ensure error messages, agent feedback loops, and fallback states are constructive, gentle, and non-punitive.
 - **Modular Boundaries:** Keep clear architectural separation between narrative scenario engines, MeTTa symbolic reasoning layers, and persistent memory nodes[cite: 3].
 - **Documentation Standards:** Document complex logic graphs and ethical weightings with clear explanations of *why* a heuristic is structured to foster prosocial alignment.
+
+## 5. Project and Source-Material Checks
+- Before incorporating an uploaded or external file, verify that its name and contents fit The Quest for AI and the current repository. Do not assume an attachment belongs to this project just because it was provided in the conversation.
+- If the file points to another project, or its relevance is unclear, pause and ask before editing project files. Keep unrelated project material out of this repository.
