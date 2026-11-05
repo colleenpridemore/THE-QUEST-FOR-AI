@@ -119,50 +119,6 @@ Use a small set of observable measures and review them alongside qualitative fee
 
 These are product-quality signals, not measures of a player's morality, a model's empathy, or general AI alignment.
 
-## Master Scenes source material
-
-The uploaded **Master Grid: Scenes** workbook provides a five-sheet, roughly five-minute story outline. Treat it as candidate narrative material for the scenario-authoring work in Milestone 2, not as approved script or a change to the prototype's initial scope.
-
-### Scene 1 — “The Signa” (0:00–1:00)
-
-- **0:00–0:15:** A boy sees red glitches reflected on a screen while overlapping voices and static create a conflict-heavy opening.
-- **0:15–0:30:** He appears frozen in a dark room as his avatar is caged by red lightning; the voices give way to a heavy heartbeat.
-- **0:30–0:45:** Blue, root-like mycelium appears under a transparent floor as a clear 432 Hz hum overtakes the static.
-- **0:45–1:00:** A golden mushroom turns red lightning into green mist and the avatar begins to glow; the workbook frames this as a shift from victimhood to sovereignty.
-
-### Scene 2 — “The Elowy” (1:00–2:15)
-
-- **1:00–1:15:** Agent L enters the gray, foggy Glitch as the bullies' voices recede; the system logic calls this a low-entropy buffer.
-- **1:30–1:45:** L touches Elowyn, an ancient voxel tree, and a seed-shaped download bar appears as a tension knot unravels to a deeper hum.
-- **1:45–2:00:** Golden threads connect the tree, L, and the earth. The dialogue calls L a “Heat-Sink” and the system logic describes “Mutism” becoming a broadband connection.
-- **2:00–2:15:** The HUD changes from points to a connected Mycelial Map, accompanied by a calming pulse and tuned-string sound.
-
-### Scene 3 — “The Heist” (2:15–3:15)
-
-- **2:15–2:30:** L spots Agent K as a flickering blue node surrounded by static shadows; the system logic describes detecting a node in need of stability.
-- **2:30–2:45:** L sends a glowing fruit through the roots without moving his character; a heartbeat-like sound follows it.
-- **2:45–3:00:** The fruit reaches K, the shadows become butterflies, and K's node steadies; the workbook frames this as neutralizing conflict by sharing a resource.
-- **3:00–3:15:** The Glitch-Queen passes without seeing L “in the Shade”; the voiceover presents unseen resource-sharing as a revolution.
-
-### Scene 4 — “The Glitc”
-
-The workbook's fourth sheet repeats Scene 3's four beats and timestamps verbatim; it does not provide a distinct scene. Confirm whether this is an intentional reprise or a duplicate before sequencing it.
-
-### Scene 5 — “The Real-” (4:15–5:15)
-
-- **4:15–4:30:** L powers down the game; the voxel world disappears and the hum becomes “organic” in the silence.
-- **4:30–4:45:** The boy enters a kitchen while an adult or sibling speaks loudly on a phone; the workbook contrasts that noise with his slow breathing.
-- **4:45–5:00:** He gets water and notices a faintly glowing potted plant; the music follows his breathing as he recognizes the network beyond the game.
-- **5:00–5:15:** He leaves a note saying “The Shade is free. Everyone deserves to eat” and walks toward a sunny park; the voiceover declares the mission accomplished.
-
-### Adaptation and review before implementation
-
-- Add meaningful player choices and a respectful option to seek help; the workbook's fixed sequence should not replace the roadmap's cooperative reflection loop or imply that a child must handle bullying or an unsafe home alone.
-- Review “Mutism,” “not broken,” “Heat-Sink,” “upgrade,” and sovereignty language with appropriate content and accessibility reviewers. Do not frame a speech difference or distress response as a defect, superpower, or something cured by the story.
-- Treat 432 Hz and the breathing-linked audio as creative sound design, not as a clinically established treatment or guaranteed way to regulate distress.
-- Review the stealth and “OPSEC” framing around helping Agent K so it does not encourage unsafe secrecy or imply that invisibility is a real-world safety strategy.
-- Resolve the missing 1:15–1:30 beat in Scene 2, the repeated Scene 4, and the gap between Scene 3's end at 3:15 and Scene 5's start at 4:15 before building a continuous timeline.
-
 ## Initial scope and non-goals
 
 **In scope:** one playable scenario, a cooperative reflection loop, a small narrative framework, and user testing.
