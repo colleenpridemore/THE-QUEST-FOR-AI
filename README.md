@@ -3,4 +3,4 @@ Core Premise: A narrative RPG/scenario simulator where a human player and an AI 
 
 See the [project roadmap](./ROADMAP.md) for proposed milestones, decision gates, and success measures.
 
-See the [collaboration and contribution guide](./docs/COLLABORATION.md) for team principles and workflow.
+See the [COLLABORATION.md](./docs/COLLABORATION.md) guide for team principles and workflow.
