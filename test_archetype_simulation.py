@@ -67,9 +67,3 @@ class TQFAISimulationTest:
 if __name__ == "__main__":
     sim = TQFAISimulationTest()
     sim.run_simulation()
-
-        print("\n🎉 All TQFAI archetype simulation test cases completed successfully!")
-
-if __name__ == "__main__":
-    sim = TQFAISimulationTest()
-    sim.run_simulation()
