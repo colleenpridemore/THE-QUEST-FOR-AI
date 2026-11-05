@@ -44,7 +44,7 @@ See the [project roadmap](./ROADMAP.md) for proposed milestones, decision gates,
 
 ## 🤝 Collaboration & Contribution
 We build this project collaboratively across narrative design, technical architecture, and automated agent assistance:
-- **Project Lead:** Colleen Pridemore[cite: 3]
+- **Project Lead:** Colleen Pridemore
 - **Collaborator:** Jason Parser
 - **AI Agent / Copilot:** Quest
 
