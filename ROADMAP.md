@@ -45,6 +45,22 @@ The initial product is an educational narrative prototype, not a way to train or
 - At least three reviewed scenarios spanning interpersonal boundaries, workplace misunderstanding, and shared-resource allocation.
 - Automated checks for malformed scenario content and unreachable branches.
 
+#### Event-hook prototype and architecture mapping
+
+- [x] Prototype an event-driven hook registry for narrative events and archetype changes; the test exercises callback registration and dispatch, then invokes a basic balanced-parentheses check on the MeTTa files.
+- [ ] Connect narrative event context to actual MeTTa/AtomSpace evaluation. The current subprocess check is structural only; it does not parse or execute MeTTa logic.
+- [ ] Make hook and MeTTa-check failures fail the test command. The current demo prints completion unconditionally, and the structural checker does not return a failing exit status when a file is malformed.
+
+The prototype is a starting point for an event-to-reasoning pipeline, not a sentient-agent implementation. Miller and Blumberg's *Building Sentient Beings* distinguishes reactive mechanisms, proactive agents, and opportunistic rules, and describes observation and coordination as mechanisms that update memory. A future TQFAI pipeline could apply those ideas as follows:
+
+1. Treat a named narrative event as a reactive input and dispatch it to registered handlers. The current `NarrativeHookSystem` implements only this event dispatch.
+2. Validate and normalize the event context, then represent the event and relevant context as transient MeTTa facts or relations. Keep scenario state distinct from any persistent player data.
+3. Use MeTTa rules as opportunistic mechanisms: match event facts with applicable context and goals, then derive candidate narrative responses. Keep reasoning explainable and avoid turning `valence` into an objective score of a player.
+4. Record the selected action and its reason for the current session, so later handlers can use the outcome as context. Any reflection or coping behavior should be an explicit, player-respecting narrative feature, not a claim of clinical emotional regulation.
+5. Test the stages independently: event dispatch, fact translation, rule evaluation, and response selection. A parenthesis-balance check alone is not a MeTTa parser or runtime evaluation.
+
+This design mapping is informed by Michael S. P. Miller and Micah Blumberg, *Building Sentient Beings* (2025), [the repository PDF](./Building_Sentient_Beings_090.pdf) and [doi:10.5281/zenodo.15522356](https://doi.org/10.5281/zenodo.15522356). It adapts high-level architectural ideas; it does not imply that the current hooks implement the paper's memory architecture, autonomy, sentience, or emotion model.
+
 **Exit criteria**
 - A new scenario can be authored and tested without changing engine code.
 - Automated checks cover valid references, branch reachability, and required content fields.
