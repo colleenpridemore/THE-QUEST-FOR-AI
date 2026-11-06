@@ -52,3 +52,36 @@ We build this project collaboratively across narrative design, technical archite
 - **AI Agent / Copilot:** Quest
 
 Please check our [COLLABORATION.md](./docs/COLLABORATION.md) guide for team principles, branch naming conventions, PR guidelines, and workflow etiquette.
+
+---
+
+## 🚀 Quick Start (Hackathon Build)
+
+Requires Python 3.10+. No dependencies for the core engine.
+
+```bash
+python -m tqfai validate                  # check every scenario file  (PYTHONPATH=src, or pip install -e .)
+python -m tqfai play                      # play Scene 1 in the terminal
+python -m tqfai serve                     # JSON API on :8787 for web / VR clients
+open web/index.html                       # reference browser client (uses the API)
+python -m unittest discover -s tests      # 23 tests: engine, validator, API, reasoner
+```
+
+Tip: `pip install -e .` once, then just run `tqfai play`.
+
+### Repository layout
+
+| Path | What lives there |
+|---|---|
+| `content/scenarios/` | Scenario JSON files: scenes, choices, endings ([format](./docs/SCENARIO_FORMAT.md)) |
+| `content/companions.json` | AI partner archetypes (single source of truth) |
+| `src/tqfai/` | Engine package: `scenario/`, `engine/`, `companions/`, `reasoning/`, `session/`, `api/` |
+| `src/logic/` | MeTTa rule files (used by the optional MeTTa reasoner) |
+| `web/` | Reference client for the Web / VR team |
+| `tests/` | Unit tests + `eval_cases.json` for the MeTTa decision gate |
+| `safety/` | Content & child-safety review checklist |
+| `docs/` | [Architecture](./docs/ARCHITECTURE.md), [API](./docs/API.md), [Workstreams](./docs/WORKSTREAMS.md) |
+
+### 👥 Team workstreams
+The foundation and Scene 1 are done. Pick an open workstream in **[docs/WORKSTREAMS.md](./docs/WORKSTREAMS.md)**
+(scenarios, companions, MeTTa reasoner, Web/VR client, art & audio, safety & playtest).
