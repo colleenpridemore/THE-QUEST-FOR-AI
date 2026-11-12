@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -29,7 +30,9 @@ from ..reasoning import get_reasoner
 from ..scenario import WORLD_STATE_KEYS, load_all
 from ..session import Session
 
-WEB_PAGE = REPO_ROOT / "web" / "index.html"
+WEB_DIR = REPO_ROOT / "web"
+WEB_PAGE = WEB_DIR / "index.html"
+STATIC_FILE = re.compile(r"^/([a-z0-9_-]+\.js)$")
 MAX_BODY = 64_000
 
 
@@ -123,6 +126,9 @@ def make_handler(service: GameService):
             route = self._route()
             if route in ("", "/index.html") and WEB_PAGE.exists():
                 return self._send(200, WEB_PAGE.read_bytes(), "text/html; charset=utf-8")
+            m = STATIC_FILE.match(route)
+            if m and (WEB_DIR / m.group(1)).is_file():
+                return self._send(200, (WEB_DIR / m.group(1)).read_bytes(), "text/javascript; charset=utf-8")
             try:
                 return self._send(200, service.info(route.lstrip("/")))
             except KeyError:

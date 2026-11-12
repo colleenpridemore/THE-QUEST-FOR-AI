@@ -29,6 +29,14 @@
            box-shadow:0 8px 30px rgba(0,0,0,.25); backdrop-filter:blur(3px); }
   .muted { color:var(--muted); font-size:.92rem; }
   .story { white-space:pre-line; }
+  /* ---------- the 8-bit TV ---------- */
+  .tv { margin:14px 0 6px; padding:12px 12px 10px; border-radius:22px; background:linear-gradient(180deg,#4a3a2a,#2e2318);
+        box-shadow:0 10px 30px rgba(0,0,0,.4), inset 0 2px 0 rgba(255,255,255,.12); }
+  .tv canvas { display:block; width:100%; aspect-ratio:16/9; image-rendering:pixelated; border-radius:12px;
+               background:#000; cursor:pointer; touch-action:none; box-shadow:inset 0 0 20px rgba(0,0,0,.8); }
+  .tv .knobs { display:flex; justify-content:space-between; align-items:center; margin-top:8px; color:#c9b89a; font-size:.75rem; }
+  .tv .knobs i { display:inline-block; width:12px; height:12px; border-radius:50%; background:#1a130c; margin-left:6px; box-shadow:inset 0 1px 2px rgba(255,255,255,.2); }
+  button.near { border-color:var(--glow); background:#3a2f8a; box-shadow:0 0 0 2px rgba(126,249,212,.35); }
   .companion { border-left:4px solid var(--glow); padding:6px 0 6px 12px; font-style:italic; background:rgba(126,249,212,.06); border-radius:0 10px 10px 0; }
   button { display:block; width:100%; text-align:left; margin:10px 0; padding:13px 14px; border-radius:14px;
            border:2px solid #5b4aa8; background:#2d2370; color:var(--ink); font:inherit; cursor:pointer;
@@ -77,8 +85,13 @@
 <main>
   <h1>The Quest for AI 🍄🦉</h1>
   <div class="muted">A story game you play with an AI helper</div>
+  <div class="tv">
+    <canvas id="tv" aria-label="Game screen. Walk to a numbered sign and press Space, or use the buttons below."></canvas>
+    <div class="knobs"><span>Arrows / WASD to walk · SPACE to choose · or tap the screen</span><span><i></i><i></i></span></div>
+  </div>
   <div id="app" class="panel">Loading…</div>
 </main>
+<script src="tv.js"></script>
 <script>
 // Same address as the page when online or local; localhost if opened as a file.
 const API = (new URLSearchParams(location.search).get("api") || (location.protocol === "file:" ? "http://127.0.0.1:8787" : "")) + "/api";
@@ -138,14 +151,18 @@ async function pickCompanion() {
   setMood({ entropy: 0, connection: 1 });
   const [{ companions }, { scenarios }] = await Promise.all([call("GET", "/companions"), call("GET", "/scenarios")]);
   const sc = scenarios[0];
-  app.replaceChildren(el("h2", {}, sc.title), el("p", {}, sc.summary), el("p", { className: "muted" }, "Choose your AI helper:"),
-    ...companions.map(c => el("button", { onclick: () => start(sc.id, c.id) }, `${c.name} — ${c.title}`)));
+  const buttons = companions.map(c => el("button", { onclick: () => start(sc.id, c.id) }, `${c.name} — ${c.title}`));
+  app.replaceChildren(el("h2", {}, sc.title), el("p", {}, sc.summary), el("p", { className: "muted" }, "Choose your AI helper:"), ...buttons);
+  TV.show({ sceneId: "menu", state: { entropy: 0, connection: 3 }, history: [],
+            options: companions.map((c, i) => ({ label: `${c.name}, ${c.title}`, button: buttons[i], pick: () => start(sc.id, c.id) })) });
 }
 async function start(scenarioId, companionId) { render(await call("POST", "/start", { scenario_id: scenarioId, companion_id: companionId })); }
 async function choose(id) {
   app.querySelectorAll("button").forEach(b => b.disabled = true);   // AI may take a few seconds
+  TV.setBusy(true);
   try { render(await call("POST", "/choose", { save, choice_id: id })); }
   catch (e) { app.prepend(el("p", { className: "muted" }, e.message)); app.querySelectorAll("button").forEach(b => b.disabled = false); }
+  finally { TV.setBusy(false); }
 }
 
 function render(v) {
@@ -166,8 +183,12 @@ function render(v) {
     const s = v.scene;
     kids.push(el("p", { className: "story" }, s.text));
     if (s.companion_line) kids.push(el("p", { className: "companion" }, `${v.companion.name}: “${s.companion_line}”`));
-    kids.push(...s.choices.map(c => el("button", { onclick: () => choose(c.id) }, c.text)));
+    const buttons = s.choices.map((c, i) => el("button", { onclick: () => choose(c.id) }, `${i + 1}. ${c.text}`));
+    kids.push(...buttons);
+    TV.show({ sceneId: s.id, state: v.state, last: v.last, history: v.save.history,
+              options: s.choices.map((c, i) => ({ label: c.text, button: buttons[i], pick: () => choose(c.id) })) });
   }
+  if (v.finished) TV.show({ sceneId: "ending", state: v.state, last: v.last, history: v.save.history, ending: v.ending, options: [] });
   app.replaceChildren(...kids);
 }
 pickCompanion().catch(e => app.textContent = `${e.message}. Is the game server running? (python -m tqfai serve)`);
