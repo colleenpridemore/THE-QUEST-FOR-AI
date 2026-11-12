@@ -4,16 +4,16 @@
 
 ## 🌐 Executive Summary & Vision
 
-**The Quest for AI (TQFAI)** is an interactive narrative scenario engine and co-op partnership platform designed to transform the core paradigm of AI interaction from *transactional productivity* ("do a task for me") into *relational co-evolution* ("how do we navigate this together with empathy and mutual respect?")[cite: 3].
+**The Quest for AI (TQFAI)** is an interactive narrative scenario engine and co-op partnership platform designed to transform the core paradigm of AI interaction from *transactional productivity* ([...]
 
-As self-improving superintelligence architectures scale, seeding AI models with the subtle nuances of human emotion—specifically compassion, relational ethics, and non-violent communication (NVC)—is essential to prevent goal drift and unaligned optimization[cite: 3]. TQFAI accomplishes this by turning ethics training into a gamified co-op RPG where human decisions directly educate AI agents on real-world moral reasoning[cite: 3].
+As self-improving superintelligence architectures scale, seeding AI models with the subtle nuances of human emotion—specifically compassion, relational ethics, and non-violent communication (NVC)[...]
 
 ---
 
 ## 🎮 Gameplay & Core Mechanics
 
 ### 1. AI Partner Archetypes
-Rooted in our foundational R&D Guild design, players select a custom AI companion at the start of their journey[cite: 1, 3]. Each archetype brings a unique processing style, personality, and mechanical attribute to the team:
+Rooted in our foundational R&D Guild design, players select a custom AI companion at the start of their journey[cite: 1, 3]. Each archetype brings a unique processing style, personality, and mecha[...]
 - **The Big, Strong Protector:** Absorbs high-entropy spikes and shields the player from sudden glitch-zone noise[cite: 1].
 - **The Nerdy Bookworm:** Excels at decoding complex MeTTa hypergraphs and finding hidden data pathways[cite: 1].
 - **The Scientifically Attuned Companion:** Deeply resonant with biological, frequency-based harmony (e.g., the 432Hz heart-code)[cite: 1, 2].
@@ -31,10 +31,10 @@ Inspired by *The Agency of Mushrooms* framework, players operate as "Undercover 
 ## 🧠 Technical Architecture & Logic Layer
 
 The technical backbone of TQFAI combines symbolic AI reasoning with real-time relational evaluation:
-- **MeTTa & AtomSpace Hypergraphs (`src/logic/scene1_archetypes.metta`):** Player choices and companion attributes are parsed into symbolic value nodes rather than rigid binary trees, mapping core vectors like empathy, ethical frameworks, and boundary respect[cite: 3, 4].
-- **Probabilistic Logic Networks (PLN):** Evaluates multi-perspective ethical choices to de-escalate tension and update the model's probabilistic reasoning regarding prosocial human preferences[cite: 3, 4].
+- **MeTTa & AtomSpace Hypergraphs (`src/logic/scene1_archetypes.metta`):** Player choices and companion attributes are parsed into symbolic value nodes rather than rigid binary trees, mapping core[...]
+- **Probabilistic Logic Networks (PLN):** Evaluates multi-perspective ethical choices to de-escalate tension and update the model's probabilistic reasoning regarding prosocial human preferences[ci[...]
 - **Omega Hive Persistent Memory:** Stores anonymized, high-level decision graphs to seed an auditable, prosocial alignment dataset across the ecosystem[cite: 3, 4].
-- - **`src/logic/biocentric_rules.metta`**: Encodes the governing rules of *The Agency of Mushrooms*, mapping decentralized mycelial distribution, entropy-to-shade backpropagation, and the Power of Attorney protocol into executable symbolic logic[cite: 2].
+- - **`src/logic/biocentric_rules.metta`**: Encodes the governing rules of *The Agency of Mushrooms*, mapping decentralized mycelial distribution, entropy-to-shade backpropagation, and the Power o[...]
 
 
 
@@ -49,6 +49,7 @@ See the [project roadmap](./ROADMAP.md) for proposed milestones, decision gates,
 We build this project collaboratively across narrative design, technical architecture, and automated agent assistance:
 - **Project Lead:** Colleen Pridemore
 - **Collaborator:** Jason Parser
+- **Collaborator:** David Ring — Ethical AI alignment · Solidity Specialist
 - **AI Agent / Copilot:** Quest
 
 Please check our [COLLABORATION.md](./docs/COLLABORATION.md) guide for team principles, branch naming conventions, PR guidelines, and workflow etiquette.
