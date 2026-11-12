@@ -50,7 +50,7 @@ We build this project collaboratively across narrative design, technical archite
 - **Project Lead:** Colleen Pridemore
 - **Collaborator:** Jason Parser
 - **Collaborator:** David Ring — Ethical AI alignment · Solidity Specialist
-- **AI Agent / Copilot:** Quest
+- **AI Agent / Copilot:** Quest — available via MCP (Model Context Protocol)
 
 Please check our [COLLABORATION.md](./docs/COLLABORATION.md) guide for team principles, branch naming conventions, PR guidelines, and workflow etiquette.
 
