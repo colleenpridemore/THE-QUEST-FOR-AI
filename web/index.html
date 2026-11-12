@@ -5,9 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TQFAI – Reference Client</title>
 <!--
-  Reference 2D client for Workstream 5. Talks to `python -m tqfai serve`.
-  Open this file in a browser (or `python -m http.server -d web 8000`).
-  Replace with WebXR / Unity, keeping the same API calls.
+  The game page. Works two ways:
+  1. Local:  python -m tqfai serve   then open http://127.0.0.1:8787
+  2. Online: the Vercel site serves this page and /api on the same address.
+  The page never sees the AI key. It only talks to our own /api.
 -->
 <style>
   :root { --bg:#0b1020; --panel:#141b33; --ink:#e8ecff; --muted:#9aa5d1; --glow:#5ef2c8; --heat:#ff7a7a; }
@@ -21,6 +22,7 @@
   button { display:block; width:100%; text-align:left; margin:8px 0; padding:12px; border-radius:10px;
            border:1px solid #2b3766; background:#1b2446; color:var(--ink); font-size:1rem; cursor:pointer; }
   button:hover { border-color:var(--glow); }
+  button:disabled { opacity:.5; cursor:wait; }
   .meters { display:flex; gap:16px; font-size:.85rem; color:var(--muted); }
   .bar { height:6px; border-radius:3px; background:#26305a; margin-top:4px; overflow:hidden; }
   .bar > i { display:block; height:100%; }
@@ -29,14 +31,15 @@
 <body>
 <main>
   <h1>The Quest for AI 🍄🦉</h1>
-  <div class="muted">Reference client · API: <span id="api"></span></div>
+  <div class="muted">Play with your AI helper · <span id="api"></span></div>
   <div id="app" class="panel">Loading…</div>
 </main>
 <script>
-const API = new URLSearchParams(location.search).get("api") || "http://127.0.0.1:8787";
+// Same address as the page when online or local; localhost if opened as a file.
+const API = (new URLSearchParams(location.search).get("api") || (location.protocol === "file:" ? "http://127.0.0.1:8787" : "")) + "/api";
 document.getElementById("api").textContent = API;
 const app = document.getElementById("app");
-let sessionId = null;
+let save = null;   // the game save lives here, in the browser only
 
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
 async function call(method, path, body) {
@@ -56,11 +59,15 @@ async function pickCompanion() {
   app.replaceChildren(el("h2", {}, sc.title), el("p", {}, sc.summary), el("p", { className: "muted" }, "Choose your AI partner:"),
     ...companions.map(c => el("button", { onclick: () => start(sc.id, c.id) }, `${c.name} — ${c.title}`)));
 }
-async function start(scenarioId, companionId) { render(await call("POST", "/sessions", { scenario_id: scenarioId, companion_id: companionId })); }
-async function choose(id) { render(await call("POST", `/sessions/${sessionId}/choose`, { choice_id: id })); }
+async function start(scenarioId, companionId) { render(await call("POST", "/start", { scenario_id: scenarioId, companion_id: companionId })); }
+async function choose(id) {
+  app.querySelectorAll("button").forEach(b => b.disabled = true);   // AI may take a few seconds
+  try { render(await call("POST", "/choose", { save, choice_id: id })); }
+  catch (e) { app.prepend(el("p", { className: "muted" }, e.message)); app.querySelectorAll("button").forEach(b => b.disabled = false); }
+}
 
 function render(v) {
-  sessionId = v.session_id;
+  save = v.save;
   const kids = [el("div", { className: "meters" },
     meter("Entropy", v.state.entropy, "var(--heat)"), meter("Connection", v.state.connection, "var(--glow)"))];
   if (v.last) {
@@ -80,7 +87,7 @@ function render(v) {
   }
   app.replaceChildren(...kids);
 }
-pickCompanion().catch(e => app.textContent = `${e.message}. Is the API running? (python -m tqfai serve)`);
+pickCompanion().catch(e => app.textContent = `${e.message}. Is the game server running? (python -m tqfai serve)`);
 </script>
 </body>
 </html>

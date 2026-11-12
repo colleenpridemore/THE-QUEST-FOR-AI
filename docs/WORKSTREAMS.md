@@ -1,63 +1,88 @@
-# Team Workstreams — BGI Hackathon
+# Team Jobs: HyperSprint #3
 
-The foundation (scenario format, engine, companion registry, reasoner interface,
-JSON API, tests, CI) is in place and **Scene 1 is playable end-to-end**. Each
-workstream below can now be built in parallel without blocking the others,
-because every part talks through a fixed contract.
+**Deadline:** the sprint ends **30 November 2026**.
+**Judges want:** a game that works in the browser, plus a short video that shows the AI helper, MeTTa, and kind (prosocial) choices.
 
-**How to claim one:** put your name in the *Owner* column via PR, create a branch
-named as shown, and open a draft PR early. Keep PRs small.
+## What is already done
 
-| # | Workstream | Owner | Branch | Contract you build against |
-|---|---|---|---|---|
-| 1 | Narrative engine, scenario format, API, CI *(foundation)* | **Jason Parser** ✅ | `feature/foundation-scaffold` | — |
-| 2 | Scenario writing: Scenes 2 & 3 | _open_ | `narrative/scene-2`, `narrative/scene-3` | [`SCENARIO_FORMAT.md`](SCENARIO_FORMAT.md) |
-| 3 | Companion personalities & dialogue | _open_ | `narrative/companions` | `content/companions.json`, `companion_lines` |
-| 4 | MeTTa / AtomSpace reasoner PoC + evaluation | _open_ | `feature/metta-reasoner` | `src/tqfai/reasoning/base.py`, `tests/eval_cases.json` |
-| 5 | Web / VR client (WebXR or Unity) | _open_ | `client/web-vr` | [`API.md`](API.md), `web/index.html` reference |
-| 6 | Art, audio & mycelial visual direction | _open_ | `art/visual-direction` | `background` keys in scenarios (see below) |
-| 7 | Child safety, privacy, playtest & pitch | _open_ | `safety/review` | [`safety/CONTENT_REVIEW_CHECKLIST.md`](../safety/CONTENT_REVIEW_CHECKLIST.md) |
+- **The game works.** Open the website, pick a helper, play Scene 1 ("The Lagging Teammate"), and reach one of 5 endings.
+- **The AI helper talks.** After each choice, the helper says something short and kind. It uses the free ASI Cloud AI (`asi1-mini`). If the AI is down, the game uses written lines, so it never breaks.
+- **The website is online** (Vercel). Colleen has the link.
+- **Safety checks.** A checker stops stories that ask kids for personal info. AI lines that are too long or unsafe are thrown away.
+- **29 tests** check that everything still works after each change.
 
-Colleen (Project Lead) owns narrative direction and final sign-off on scenario content.
+## Who does what
+
+| Person | Job | Needs code? |
+|---|---|---|
+| **Jason** | Built the base, the AI voice and the website. Now only reviews pull requests. | Done |
+| **David Ring** | Make the helper speak in the "nonviolent communication" way. Edit the helper's rules (see "David" below). Read 20 AI replies and mark any that feel wrong. | No |
+| **Kali** | Play the game like a 10–12 year old would. Write down what is boring, confusing or "cringe". Help write Scenes 2 and 3. | No |
+| **Guillermo** | Connect MeTTa to the game so the judges can see it working (see "Guillermo" below). If there is time, make the web page look nicer. | Yes (Python) |
+| **Colleen** | Final say on the stories. Write Scenes 2 and 3 with Kali. Make the pitch video and send the submission. | No |
+
+## Suggested dates
+
+| By | What |
+|---|---|
+| 18 Nov | David's helper rules done. Kali's play-test notes done. |
+| 22 Nov | Scenes 2 and 3 written and checked. |
+| 25 Nov | MeTTa connected (Guillermo). |
+| 28 Nov | Video recorded. |
+| 30 Nov | Submit. |
 
 ---
 
-## 2. Scenario writing (Scenes 2 & 3)
-ROADMAP milestone 2 asks for three reviewed scenarios. Scene 1 covers online
-squad conflict. Suggested next themes for pre-teens in social gaming:
-- **Scene 2 – "The Shared Loot"**: dividing a rare drop fairly (shared-resource allocation; *Law of Distribution*).
-- **Scene 3 – "The Stranger's Friend Request"**: an unknown player gets pushy (boundaries, telling a trusted adult; *Power of Attorney Protocol*).
+## David: the helper's voice
 
-Done when: `python -m tqfai validate` passes, all endings reachable (tests do this automatically),
-and the safety checklist is signed off.
+The AI follows the rules in one block of text. It is in `src/tqfai/reasoning/llm.py`, near the top, and is called `SYSTEM_PROMPT`.
 
-## 3. Companion personalities & dialogue
-- Write `companion_lines` for all four archetypes in every scene (currently `default` + a few).
-- Tune `greeting` / `question_style` in `content/companions.json`.
-- Optionally extend `REFLECTIONS` / `OPENERS` in `src/tqfai/reasoning/rules_baseline.py`.
-Rule: companions reflect and ask; they never grade or lecture.
+You can edit it on the GitHub website: open the file, click the pencil icon, change the words, and click "Propose changes". Jason will review and merge it.
 
-## 4. MeTTa reasoner (decision gate)
-- Implement `MettaReasoner.interpret` in `src/tqfai/reasoning/metta_adapter.py` with `hyperon` (`pip install -e .[metta]`).
-- Encode perspectives from scenario JSON as atoms; reuse `src/logic/*.metta`.
-- Grow `tests/eval_cases.json`, then run `python -m tqfai eval`.
-- Write up correctness / latency / explainability vs the baseline (ROADMAP milestone 3).
-Engine must keep working with `--reasoner baseline`.
+Keep these rules:
+- 1 or 2 short sentences, very simple English.
+- Never grade, judge or lecture.
+- Never ask about the player's real life.
 
-## 5. Web / VR client
-- Start from `web/index.html` (plain JS, already talks to the API).
-- Target: WebXR (three.js / A-Frame) so it runs on Quest browsers with no install, or Unity calling the same HTTP API.
-- Render `scene.text`, `scene.companion_line`, `choices`, `state.entropy` (e.g. glitch intensity), `state.connection` (root glow), and `ending.reflection_questions`.
-- Never ask the player for a name, age or any free text.
+## Kali: play-testing
 
-## 6. Art, audio & visual direction
-Scenario `background` keys currently used: `orchard_dusk`, `orchard_glitching`,
-`orchard_glowing`, `the_shade`. Deliver one asset set per key (bioluminescent
-palette, Wise Owl guide), plus an entropy→glitch and connection→glow mapping
-for the client team. Keep a `docs/ART_DIRECTION.md`.
+Play the game at the website link 5 times with different helpers and different choices. For each game, write down:
+1. What was fun?
+2. What was boring or confusing?
+3. Did the helper ever sound fake, preachy, or "like a teacher"?
+4. Would a friend your age keep playing? Why or why not?
 
-## 7. Safety, privacy, playtest & pitch
-- Run the content checklist on every scenario PR.
-- Draft the consent / adult-oversight note for playtests (ROADMAP milestone 0).
-- Run 3–5 short playtests; record observations, not personal data.
-- Own the demo script and submission video for the hackathon.
+Send the notes to Colleen. Do not share anything personal about yourself or others.
+
+## Colleen and Kali: Scenes 2 and 3
+
+A scene is one file in `content/scenarios/`. Copy `s01_the_lagging_teammate.json` and change the words. The full guide is in [`SCENARIO_FORMAT.md`](SCENARIO_FORMAT.md).
+
+Ideas:
+- **Scene 2: "The Shared Loot."** The team finds one rare item. Who gets it? (sharing fairly)
+- **Scene 3: "The Pushy Stranger."** An unknown player keeps sending friend requests and asks personal questions. (boundaries, telling a trusted adult)
+
+If you are not comfortable editing the file, write the scene in a Google Doc using the same shape (what happens, 3–4 choices, what each choice leads to, endings). Ask Jason or Guillermo to turn it into the file.
+
+## Guillermo: MeTTa
+
+Today the game *loads* the MeTTa files but does not *use* them yet. The judges want to see MeTTa doing real work.
+
+1. Install: `pip install hyperon`
+2. Open `src/tqfai/reasoning/metta_adapter.py`. Inside `interpret()`, ask MeTTa a question about the choice. For example: "Does this choice raise or lower the tension?" Then use the answer.
+3. Use Colleen's rules in `src/logic/*.metta` where they fit.
+4. Run `python -m tqfai eval` to compare MeTTa with the simple written rules.
+5. Show the result in the video: "MeTTa decided X because of rule Y."
+
+Keep it small. One clear rule that works is better than ten that don't.
+
+## Rules for everyone
+
+- **One job = one branch = one pull request.** Keep pull requests small.
+- **Never put an API key in the code or in a pull request.** See [`AI_VOICE.md`](AI_VOICE.md).
+- **Never collect players' names, ages or personal info.**
+- **Before a pull request:** run `python -m unittest discover -s tests`. All tests must pass.
+
+## Not in this sprint
+
+VR, Unity or Unreal, the mushroom lab (VRE-Lab), and long-term memory (Omega Hive). These are for later.

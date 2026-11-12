@@ -1,41 +1,30 @@
-# Architecture
+# How the Code Fits Together
 
 ```text
- content/                       src/tqfai/
- ├─ scenarios/*.json  ──load──▶ scenario/   model · loader · validator
- └─ companions.json   ──load──▶ companions/ registry
-                                    │
-                                    ▼
-                               engine/      NarrativeEngine (deterministic)
-                                 │   ▲
-                   interpret()   │   │ Interpretation
-                                 ▼   │
-                               reasoning/   RulesBaseline (default)
-                                            MettaReasoner (optional, src/logic/*.metta)
-                                    │
-                               session/     Session + ReflectionLog (memory only)
-                                    │
-                 ┌──────────────────┼───────────────────┐
-                 ▼                  ▼                   ▼
-             cli.py play       api/server.py       tests/ (unittest)
-             (terminal)        JSON over HTTP        + CI
-                                    │
-                                    ▼
-                         web/ · WebXR · Unity clients
+ Story files (content/)             Game code (src/tqfai/)
+ ├─ scenarios/*.json  ── read by ─▶ scenario/    reads and checks stories
+ └─ companions.json   ── read by ─▶ companions/  the 4 helpers
+                                        │
+                                    engine/      moves the story forward
+                                        │
+                                    reasoning/   what the helper says:
+                                        │          - written lines (always works)
+                                        │          - AI voice, asi1-mini (llm.py)
+                                        │          - MeTTa (metta_adapter.py, to do)
+                                        │
+                                    api/         web server + JSON API
+                                        │
+              web/index.html  ◀─────────┘        the page players see
+              api/index.py                       the same server, on Vercel
 ```
 
-## Principles
+## Rules we follow
+1. **Stories are files, not code.** A writer can add a scene without touching the code.
+2. **Same choices give the same story.** Only the helper's AI words change.
+3. **The game never breaks if the AI breaks.** It falls back to written lines.
+4. **We measure the game world, not the child.** `entropy` and `connection` describe the team in the story. They are not scores for the player.
+5. **No personal data.** No accounts, names or ages. The server saves nothing.
+6. **Plain Python 3.10+.** Nothing extra to install for the core game.
 
-1. **Content is data.** New scenes never need engine changes (ROADMAP milestone 2).
-2. **Deterministic.** Same choices → same outcome. Makes testing and review possible.
-3. **Reasoners are pluggable.** MeTTa must beat the transparent baseline before it is adopted (ROADMAP decision gate).
-4. **World state, not player scores.** `entropy`, `connection`, `shade` describe the Sporelands network. Nothing measures a child's morality.
-5. **Privacy by default.** Sessions are in-memory, random ids, no names/ages/free text. Persistent memory (Omega Hive) is out of scope until milestone 5 review.
-6. **Stdlib only** for the core so every teammate can run it with plain Python 3.10+.
-
-## Legacy prototypes
-
-`src/engine/metta_connector.py`, `run_archetype_simulation.py`, `test_archetype_simulation.py` and
-`test_metta.py` are the original exploration scripts; they are left untouched. The new package reads the
-same `src/logic/*.metta` files through `tqfai.reasoning.MettaReasoner`, and archetype data now lives in
-one place (`content/companions.json`).
+## Older files
+`src/engine/metta_connector.py`, `run_archetype_simulation.py`, `test_archetype_simulation.py`, `test_metta.py`, `test_hooks.py` and `src/logic/narrative_hooks.py` are Colleen's earlier experiments. They are kept as they are.

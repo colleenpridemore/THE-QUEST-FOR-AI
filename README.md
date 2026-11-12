@@ -56,33 +56,34 @@ Please check our [COLLABORATION.md](./docs/COLLABORATION.md) guide for team prin
 
 ---
 
-## 🚀 Quick Start (Hackathon Build)
+## 🚀 Quick Start
 
-Requires Python 3.10+. No dependencies for the core engine.
+You need Python 3.10 or newer. Nothing else to install.
 
 ```bash
-python -m tqfai validate                  # check every scenario file  (PYTHONPATH=src, or pip install -e .)
-python -m tqfai play                      # play Scene 1 in the terminal
-python -m tqfai serve                     # JSON API on :8787 for web / VR clients
-open web/index.html                       # reference browser client (uses the API)
-python -m unittest discover -s tests      # 23 tests: engine, validator, API, reasoner
+python -m tqfai serve                     # start the game, then open http://127.0.0.1:8787
+python -m tqfai play                      # or play in the terminal
+python -m tqfai validate                  # check all story files
+python -m unittest discover -s tests      # run all tests
 ```
 
-Tip: `pip install -e .` once, then just run `tqfai play`.
+If `python -m tqfai` says "No module named tqfai", run `pip install -e .` once, or put `PYTHONPATH=src` before the command.
 
-### Repository layout
+**AI helper voice:** the online game uses the free ASI Cloud AI (`asi1-mini`). On your own computer, the game uses written lines unless you add your own key. See [docs/AI_VOICE.md](./docs/AI_VOICE.md).
 
-| Path | What lives there |
+### Where things are
+
+| Folder | What is inside |
 |---|---|
-| `content/scenarios/` | Scenario JSON files: scenes, choices, endings ([format](./docs/SCENARIO_FORMAT.md)) |
-| `content/companions.json` | AI partner archetypes (single source of truth) |
-| `src/tqfai/` | Engine package: `scenario/`, `engine/`, `companions/`, `reasoning/`, `session/`, `api/` |
-| `src/logic/` | MeTTa rule files (used by the optional MeTTa reasoner) |
-| `web/` | Reference client for the Web / VR team |
-| `tests/` | Unit tests + `eval_cases.json` for the MeTTa decision gate |
-| `safety/` | Content & child-safety review checklist |
-| `docs/` | [Architecture](./docs/ARCHITECTURE.md), [API](./docs/API.md), [Workstreams](./docs/WORKSTREAMS.md) |
+| `content/scenarios/` | The stories ([how to write one](./docs/SCENARIO_FORMAT.md)) |
+| `content/companions.json` | The 4 AI helpers |
+| `src/tqfai/` | The game code |
+| `src/logic/` | MeTTa rules |
+| `web/index.html` | The page players see |
+| `api/index.py`, `vercel.json` | Settings for the online version (Vercel) |
+| `tests/` | Tests |
+| `docs/` | [Team jobs](./docs/WORKSTREAMS.md), [how the code fits together](./docs/ARCHITECTURE.md), [web API](./docs/API.md) |
 
-### 👥 Team workstreams
-The foundation and Scene 1 are done. Pick an open workstream in **[docs/WORKSTREAMS.md](./docs/WORKSTREAMS.md)**
-(scenarios, companions, MeTTa reasoner, Web/VR client, art & audio, safety & playtest).
+### 👥 Team jobs
+See **[docs/WORKSTREAMS.md](./docs/WORKSTREAMS.md)** for who does what and the dates.
+

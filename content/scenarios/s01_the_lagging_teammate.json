@@ -16,50 +16,50 @@
     "intro": {
       "speaker": "narrator",
       "background": "orchard_dusk",
-      "text": "You're deep in Sporelands, defending the Great Orchard with your squad: Rook, Pip and Juniper. The glitch swarm is coming. Pip's avatar freezes... again. Rook types in squad chat: \"pip ur trash. kick them.\" Juniper adds a laughing emoji. Under your feet, the glowing roots of the network flicker.",
+      "text": "You're deep in Sporelands, defending the Great Orchard with your squad: Max, Sam and Mia. The glitch swarm is coming. Sam's avatar freezes... again. Max types in squad chat: \"sam ur trash. kick them.\" Mia adds a laughing emoji. Under your feet, the glowing roots of the network flicker.",
       "companion_lines": {
         "default": "The roots just flickered. Something's off in the network.",
         "Protector": "Chat's getting rough. Whatever you do, I'm right here.",
-        "Bookworm": "Pip froze three times this match. That's a pattern, not a personality.",
-        "ScientificallyAttuned": "I can feel the hum going jagged. How do you think Pip feels reading that?",
+        "Bookworm": "Sam froze three times this match. That's a pattern, not a personality.",
+        "ScientificallyAttuned": "I can feel the hum going jagged. How do you think Sam feels reading that?",
         "ClassClown": "Okay, chat's getting spicy. Like, bad-spicy, not taco-spicy."
       },
       "choices": [
-        {"id": "c_ask_pip", "text": "Send Pip a private message: \"hey, you ok? lag?\"", "next": "s_pip_reply", "perspectives": ["curiosity", "empathy"], "effects": {"connection": 1}, "reaction": "A little typing bubble appears next to Pip's name."},
-        {"id": "c_pile_on", "text": "Type \"lol yeah kick them\"", "next": "s_heat", "perspectives": ["escalation"], "effects": {"entropy": 3}, "reaction": "Rook sends three fire emojis. Pip's name goes grey for a second."},
+        {"id": "c_ask_sam", "text": "Send Sam a private message: \"hey, you ok? lag?\"", "next": "s_sam_reply", "perspectives": ["curiosity", "empathy"], "effects": {"connection": 1}, "reaction": "A little typing bubble appears next to Sam's name."},
+        {"id": "c_pile_on", "text": "Type \"lol yeah kick them\"", "next": "s_heat", "perspectives": ["escalation"], "effects": {"entropy": 3}, "reaction": "Max sends three fire emojis. Sam's name goes grey for a second."},
         {"id": "c_step_into_shade", "text": "Take a breath. Step into the Shade for a moment.", "next": "s_shade", "perspectives": ["self_care"], "effects": {"shade": 1, "entropy": -1}, "reaction": "The noise of the chat fades behind a curtain of soft blue light."},
-        {"id": "c_speak_up", "text": "Tell Rook: \"not cool, they're lagging, not trash\"", "next": "s_rook_pushback", "perspectives": ["boundaries", "fairness"], "effects": {"entropy": 1, "connection": 1}, "reaction": "Rook's character turns to face yours."}
+        {"id": "c_speak_up", "text": "Tell Max: \"not cool, they're lagging, not trash\"", "next": "s_max_pushback", "perspectives": ["boundaries", "fairness"], "effects": {"entropy": 1, "connection": 1}, "reaction": "Max's character turns to face yours."}
       ]
     },
-    "s_pip_reply": {
-      "speaker": "Pip",
+    "s_sam_reply": {
+      "speaker": "Sam",
       "background": "orchard_dusk",
-      "text": "Pip replies privately: \"sorry!! my brother's doing a video call on the wifi. i'm trying.\" Back in squad chat, Rook is still complaining.",
+      "text": "Sam replies privately: \"sorry!! my brother's doing a video call on the wifi. i'm trying.\" Back in squad chat, Max is still complaining.",
       "companion_lines": {
-        "default": "So it wasn't Pip being bad at the game. Good thing you asked.",
+        "default": "So it wasn't Sam being bad at the game. Good thing you asked.",
         "Bookworm": "Hypothesis confirmed: network problem, not player problem.",
         "ScientificallyAttuned": "You can almost hear the relief in that message."
       },
       "choices": [
-        {"id": "c_suggest_role", "text": "Suggest Pip guards the roots - a role that doesn't need fast reactions", "next": "s_team_plan", "perspectives": ["fairness", "repair"], "effects": {"connection": 2}, "reaction": "Pip: \"oh that could work!!\""},
-        {"id": "c_tell_team_gently", "text": "Tell the squad \"Pip's wifi is struggling, let's work around it\" (no private details)", "next": "s_team_plan", "perspectives": ["empathy", "boundaries"], "effects": {"connection": 1, "entropy": -1}, "reaction": "Juniper: \"ohh ok fair\". Rook doesn't reply, but stops typing."},
-        {"id": "c_keep_quiet", "text": "Keep it to yourself and keep playing", "next": "s_heat", "perspectives": [], "effects": {"entropy": 1}, "reaction": "Rook types: \"why are we still carrying pip\""}
+        {"id": "c_suggest_role", "text": "Suggest Sam guards the roots - a role that doesn't need fast reactions", "next": "s_team_plan", "perspectives": ["fairness", "repair"], "effects": {"connection": 2}, "reaction": "Sam: \"oh that could work!!\""},
+        {"id": "c_tell_team_gently", "text": "Tell the squad \"Sam's wifi is struggling, let's work around it\" (no private details)", "next": "s_team_plan", "perspectives": ["empathy", "boundaries"], "effects": {"connection": 1, "entropy": -1}, "reaction": "Mia: \"ohh ok fair\". Max doesn't reply, but stops typing."},
+        {"id": "c_keep_quiet", "text": "Keep it to yourself and keep playing", "next": "s_heat", "perspectives": [], "effects": {"entropy": 1}, "reaction": "Max types: \"why are we still carrying sam\""}
       ]
     },
     "s_heat": {
       "speaker": "narrator",
       "background": "orchard_glitching",
-      "text": "Squad chat is a wall of capital letters now. Pip has gone quiet. The orchard trees nearest your team start to glitch and lose their glow. Rook: \"START A VOTE KICK.\"",
+      "text": "Squad chat is a wall of capital letters now. Sam has gone quiet. The orchard trees nearest your team start to glitch and lose their glow. Max: \"START A VOTE KICK.\"",
       "companion_lines": {
         "default": "The network's running hot. We can still change the temperature.",
         "Protector": "This is a glitch zone. Want me to hold the line while you think?",
         "ClassClown": "Is it just me or is the chat louder than the actual monsters?"
       },
       "choices": [
-        {"id": "c_vote_kick", "text": "Start the vote kick", "next": "e_cold_network", "perspectives": ["escalation"], "effects": {"entropy": 2, "connection": -2}, "condition": {"min": {"entropy": 3}}, "reaction": "The vote passes. Pip's avatar dissolves into spores."},
-        {"id": "c_call_break", "text": "Call a one-minute Shade break for the whole squad", "next": "s_shade", "perspectives": ["self_care", "repair"], "effects": {"entropy": -2, "shade": 1}, "reaction": "Juniper: \"ok yeah, break.\""},
-        {"id": "c_own_it", "text": "Type \"my bad, I piled on. sorry Pip\"", "next": "s_team_plan", "perspectives": ["repair", "empathy"], "effects": {"entropy": -2, "connection": 2}, "reaction": "Pip: \"thx\" - their avatar waves."},
-        {"id": "c_mute_report", "text": "Mute Rook and report the messages", "next": "e_boundary_kept", "perspectives": ["boundaries"], "effects": {"entropy": -1}, "reaction": "Rook's messages disappear from your screen."}
+        {"id": "c_vote_kick", "text": "Start the vote kick", "next": "e_cold_network", "perspectives": ["escalation"], "effects": {"entropy": 2, "connection": -2}, "condition": {"min": {"entropy": 3}}, "reaction": "The vote passes. Sam's avatar dissolves into spores."},
+        {"id": "c_call_break", "text": "Call a one-minute Shade break for the whole squad", "next": "s_shade", "perspectives": ["self_care", "repair"], "effects": {"entropy": -2, "shade": 1}, "reaction": "Mia: \"ok yeah, break.\""},
+        {"id": "c_own_it", "text": "Type \"my bad, I piled on. sorry Sam\"", "next": "s_team_plan", "perspectives": ["repair", "empathy"], "effects": {"entropy": -2, "connection": 2}, "reaction": "Sam: \"thx\" - their avatar waves."},
+        {"id": "c_mute_report", "text": "Mute Max and report the messages", "next": "e_boundary_kept", "perspectives": ["boundaries"], "effects": {"entropy": -1}, "reaction": "Max's messages disappear from your screen."}
       ]
     },
     "s_shade": {
@@ -72,30 +72,30 @@
         "Protector": "Nothing gets in here. You're safe to think."
       },
       "choices": [
-        {"id": "c_return_curious", "text": "Go back and ask Pip what's going on", "next": "s_pip_reply", "perspectives": ["curiosity", "empathy"], "effects": {"connection": 1}, "reaction": "You climb back up the roots toward the squad."},
-        {"id": "c_squad_rule", "text": "Suggest a squad rule: \"no name-calling, we cover for lag\"", "next": "s_team_plan", "perspectives": ["fairness", "boundaries"], "effects": {"connection": 1, "entropy": -1}, "reaction": "Juniper: \"+1\". Pip: \"+1!!\". Rook: \"...fine.\""},
+        {"id": "c_return_curious", "text": "Go back and ask Sam what's going on", "next": "s_sam_reply", "perspectives": ["curiosity", "empathy"], "effects": {"connection": 1}, "reaction": "You climb back up the roots toward the squad."},
+        {"id": "c_squad_rule", "text": "Suggest a squad rule: \"no name-calling, we cover for lag\"", "next": "s_team_plan", "perspectives": ["fairness", "boundaries"], "effects": {"connection": 1, "entropy": -1}, "reaction": "Mia: \"+1\". Sam: \"+1!!\". Max: \"...fine.\""},
         {"id": "c_log_off", "text": "Log off for tonight", "next": "e_rest", "perspectives": ["self_care"], "effects": {"shade": 1}, "reaction": "The screen fades to a soft glow."}
       ]
     },
-    "s_rook_pushback": {
-      "speaker": "Rook",
+    "s_max_pushback": {
+      "speaker": "Max",
       "background": "orchard_dusk",
-      "text": "Rook: \"whatever. I've lost FIVE matches today. I just want to win one.\" For a second, Rook sounds less mean and more... tired.",
+      "text": "Max: \"whatever. I've lost FIVE matches today. I just want to win one.\" For a second, Max sounds less mean and more... tired.",
       "companion_lines": {
-        "default": "Huh. Rook's having a rough day too.",
-        "Bookworm": "New data: Rook's frustration might not really be about Pip.",
+        "default": "Huh. Max's having a rough day too.",
+        "Bookworm": "New data: Max's frustration might not really be about Sam.",
         "ClassClown": "Five losses? Oof. That's like stubbing your toe five times."
       },
       "choices": [
-        {"id": "c_hear_rook", "text": "\"Five losses is rough. Let's win this one together - all four of us.\"", "next": "s_team_plan", "perspectives": ["empathy", "repair"], "effects": {"connection": 2, "entropy": -1}, "reaction": "Rook: \"...ok. what's the plan.\""},
-        {"id": "c_block_rook", "text": "Block Rook - you don't want to play with someone who talks like that", "next": "e_boundary_kept", "perspectives": ["boundaries"], "effects": {"entropy": -1}, "reaction": "Rook vanishes from your squad list."},
-        {"id": "c_keep_arguing", "text": "\"You're the trash one, Rook\"", "next": "s_heat", "perspectives": ["escalation"], "effects": {"entropy": 2}, "reaction": "Rook: \"WOW ok\""}
+        {"id": "c_hear_max", "text": "\"Five losses is rough. Let's win this one together - all four of us.\"", "next": "s_team_plan", "perspectives": ["empathy", "repair"], "effects": {"connection": 2, "entropy": -1}, "reaction": "Max: \"...ok. what's the plan.\""},
+        {"id": "c_block_max", "text": "Block Max - you don't want to play with someone who talks like that", "next": "e_boundary_kept", "perspectives": ["boundaries"], "effects": {"entropy": -1}, "reaction": "Max vanishes from your squad list."},
+        {"id": "c_keep_arguing", "text": "\"You're the trash one, Max\"", "next": "s_heat", "perspectives": ["escalation"], "effects": {"entropy": 2}, "reaction": "Max: \"WOW ok\""}
       ]
     },
     "s_team_plan": {
       "speaker": "narrator",
       "background": "orchard_glowing",
-      "text": "The squad regroups. Pip takes the root-guard post, where a few seconds of lag don't matter. The glitch swarm's final wave rises over the hill.",
+      "text": "The squad regroups. Sam takes the root-guard post, where a few seconds of lag don't matter. The glitch swarm's final wave rises over the hill.",
       "companion_lines": {
         "default": "Feel that? The roots are steady again.",
         "Protector": "Line's holding. Everybody's got a job.",
@@ -112,10 +112,10 @@
     "e_mycelial": {
       "title": "The Root Network Glows",
       "tone": "warm",
-      "text": "The swarm breaks against four players moving like one network. The Great Orchard blazes with light, all the way down to the roots. Pip types: \"best squad ever.\" Win or lose next time, this squad has each other's back.",
+      "text": "The swarm breaks against four players moving like one network. The Great Orchard blazes with light, all the way down to the roots. Sam types: \"best squad ever.\" Win or lose next time, this squad has each other's back.",
       "reflection_questions": [
         "What changed the mood of the squad?",
-        "Have you ever been the 'Pip' in a game? What helped?",
+        "Have you ever been the 'Sam' in a game? What helped?",
         "What could you say next time chat starts to heat up?"
       ]
     },
@@ -131,9 +131,9 @@
     "e_cold_network": {
       "title": "The Cold Patch",
       "tone": "bittersweet",
-      "text": "Pip is gone. The squad loses the final wave anyway, three against the swarm. Where Pip used to stand, a patch of roots has gone dark. Hoot lands nearby: \"Every network has cold patches. Roots can grow back, if someone tends them.\"",
+      "text": "Sam is gone. The squad loses the final wave anyway, three against the swarm. Where Sam used to stand, a patch of roots has gone dark. Hoot lands nearby: \"Every network has cold patches. Roots can grow back, if someone tends them.\"",
       "reflection_questions": [
-        "How do you think Pip felt after the vote kick?",
+        "How do you think Sam felt after the vote kick?",
         "What made it easy to go along with the group?",
         "If you could replay one moment, which would it be?"
       ]
