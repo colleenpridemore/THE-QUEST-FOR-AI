@@ -52,7 +52,8 @@ class Api(unittest.TestCase):
         self.assertEqual(len(self.call("GET", "/api/companions")[1]["companions"]), 4)
         code, v = self.call("POST", "/api/start", {"scenario_id": SC.id, "companion_id": "ClassClown"})
         self.assertEqual(code, 200)
-        for cid in ["c_speak_up", "c_hear_max", "c_check_in"]:
+        for cid in ["c_speak_up", "c_hear_max", "c_give_mia", "c_explain_max", "c_warn_team", "c_thank_team",
+                    "c_revive_max", "c_final_plan", "c_gg_all"]:
             code, v = self.call("POST", "/api/choose", {"save": v["save"], "choice_id": cid})
             self.assertEqual(code, 200, v)
         self.assertEqual(v["ending"]["id"], "e_mycelial")

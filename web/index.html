@@ -28,6 +28,7 @@
   .panel { background:var(--panel); border-radius:18px; padding:18px; margin:12px 0;
            box-shadow:0 8px 30px rgba(0,0,0,.25); backdrop-filter:blur(3px); }
   .muted { color:var(--muted); font-size:.92rem; }
+  .story { white-space:pre-line; }
   .companion { border-left:4px solid var(--glow); padding:6px 0 6px 12px; font-style:italic; background:rgba(126,249,212,.06); border-radius:0 10px 10px 0; }
   button { display:block; width:100%; text-align:left; margin:10px 0; padding:13px 14px; border-radius:14px;
            border:2px solid #5b4aa8; background:#2d2370; color:var(--ink); font:inherit; cursor:pointer;
@@ -163,7 +164,7 @@ function render(v) {
       el("button", { onclick: pickCompanion }, "Play again"));
   } else {
     const s = v.scene;
-    kids.push(el("p", {}, s.text));
+    kids.push(el("p", { className: "story" }, s.text));
     if (s.companion_line) kids.push(el("p", { className: "companion" }, `${v.companion.name}: “${s.companion_line}”`));
     kids.push(...s.choices.map(c => el("button", { onclick: () => choose(c.id) }, c.text)));
   }

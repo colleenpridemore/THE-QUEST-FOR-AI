@@ -24,15 +24,18 @@ def play(path, companion="Bookworm"):
 
 class Engine(unittest.TestCase):
     def test_happy_path_reaches_warm_ending(self):
-        _, s, v = play(["c_ask_sam", "c_suggest_role", "c_check_in"])
+        path = ["c_ask_sam", "c_suggest_role", "c_give_mia", "c_explain_max", "c_warn_team", "c_thank_team", "c_revive_max", "c_final_plan", "c_friend_sam"]
+        _, s, v = play(path)
         self.assertTrue(v["finished"])
         self.assertEqual(v["ending"]["id"], "e_mycelial")
-        self.assertEqual(v["ending"]["path"], ["c_ask_sam", "c_suggest_role", "c_check_in"])
+        self.assertEqual(v["ending"]["path"], path)
         self.assertIn("curiosity", v["ending"]["perspectives_used"])
 
     def test_deterministic(self):
-        a = play(["c_pile_on", "c_call_break", "c_squad_rule", "c_check_in"])[2]
-        b = play(["c_pile_on", "c_call_break", "c_squad_rule", "c_check_in"])[2]
+        path = ["c_pile_on", "c_call_break", "c_squad_rule", "c_grab", "c_keep_it", "c_chat_back",
+                "c_block_now", "c_onward", "c_mock_max", "c_final_charge", "c_blame"]
+        a, b = play(path)[2], play(path)[2]
+        self.assertEqual(a["ending"]["id"], "e_cold_network")
         for k in ("state", "ending"):
             self.assertEqual(a[k], b[k])
 
@@ -69,28 +72,36 @@ class Engine(unittest.TestCase):
     def test_session_roundtrip(self):
         eng, s, _ = play(["c_speak_up"])
         s2 = Session.from_dict(s.to_dict())
-        self.assertEqual(eng.choose(s2, "c_hear_max")["scene"]["id"], "s_team_plan")
+        self.assertEqual(eng.choose(s2, "c_hear_max")["scene"]["id"], "s_regroup")
 
     def test_every_ending_reachable_in_actual_play(self):
-        """Exhaustive search over real play (respects conditions), bounded depth."""
+        """Search every real path (respects conditions). Remembers visited (scene, state) to avoid loops."""
         eng = NarrativeEngine(SC)
-        found = set()
+        found, seen = set(), set()
 
-        def dfs(sess, depth):
+        def dfs(sess):
+            key = (sess.current, tuple(sorted(sess.state.items())))
+            if key in seen:
+                return
+            seen.add(key)
             v = eng.view(sess)
             if v["finished"]:
                 found.add(v["ending"]["id"])
                 return
-            if depth > 10:
-                return
             for c in v["scene"]["choices"]:
                 s2 = Session.from_dict(sess.to_dict())
                 eng.choose(s2, c["id"])
-                dfs(s2, depth + 1)
+                dfs(s2)
 
-        dfs(eng.start("Bookworm"), 0)
+        dfs(eng.start("Bookworm"))
         self.assertEqual(found, set(SC.endings))
 
+    def test_game_is_long_enough(self):
+        """A full game (not logging off early) takes at least 7 choices."""
+        _, _, v = play(["c_ask_sam", "c_suggest_role", "c_roll", "c_cheer_max", "c_block_report",
+                        "c_onward", "c_calm_max", "c_final_plan", "c_gg_all"])
+        self.assertEqual(v["ending"]["id"], "e_mycelial")
+        self.assertGreaterEqual(len(v["ending"]["path"]), 7)
 
 if __name__ == "__main__":
     unittest.main()

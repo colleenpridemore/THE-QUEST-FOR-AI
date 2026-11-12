@@ -5,9 +5,9 @@
 
 ## What is already done
 
-- **The game works.** Open the website, pick a helper, play Scene 1 ("The Lagging Teammate"), and reach one of 5 endings.
+- **The game works.** Open the website, pick a helper, play Scene 1 ("Squad Night in Sporelands", about 9 choices, 5 parts), and reach one of 5 endings.
 - **The AI helper talks.** After each choice, the helper says something short and kind. It uses the free ASI Cloud AI (`asi1-mini`). If the AI is down, the game uses written lines, so it never breaks.
-- **The website is online:** https://tqfai-quest-for-ai.vercel.app
+- **The website is online** (Vercel). Colleen has the link.
 - **Safety checks.** A checker stops stories that ask kids for personal info. AI lines that are too long or unsafe are thrown away.
 - **29 tests** check that everything still works after each change.
 
