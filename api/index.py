@@ -11,4 +11,8 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 
 from tqfai.api.server import GameService, make_handler  # noqa: E402
 
-handler = make_handler(GameService(reasoner=os.environ.get("TQFAI_REASONER", "auto")))
+_GameHandler = make_handler(GameService(reasoner=os.environ.get("TQFAI_REASONER", "auto")))
+
+
+class handler(_GameHandler):  # noqa: N801  (Vercel needs this exact name)
+    pass
