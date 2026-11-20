@@ -52,7 +52,7 @@ The engine loads scenarios and companion data, then uses a transparent baseline 
 - **Project lead:** Colleen Pridemore
 - **Collaborator:** Jason Parser
 - **Collaborator:** David Ring — Ethical AI alignment · Solidity Specialist
-- **Collaborator:** khellar! — sNET Senior Developer
+- **Advisor:** khellar! — sNET Senior Developer
 - **AI development assistant:** GitHub Copilot
 
 We welcome contributions to scenario writing, companion dialogue, reasoning, the web client, visual design, and safety review. See [Team Workstreams](./docs/WORKSTREAMS.md) for current opportunities and [Collaboration Guide](./docs/COLLABORATION.md) for contribution practices.
