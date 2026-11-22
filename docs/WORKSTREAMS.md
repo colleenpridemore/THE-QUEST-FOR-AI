@@ -1,63 +1,36 @@
-# Team Workstreams — BGI Hackathon
+# Team Workstreams (BGI Commons HyperSprint #3)
 
-The foundation (scenario format, engine, companion registry, reasoner interface,
-JSON API, tests, CI) is in place and **Scene 1 is playable end-to-end**. Each
-workstream below can now be built in parallel without blocking the others,
-because every part talks through a fixed contract.
+This document outlines active collaboration tracks for **The Quest for AI (TQFAI)** ahead of the **November 29, 2026** BGI Commons HyperSprint #3 milestone. 
 
-**How to claim one:** put your name in the *Owner* column via PR, create a branch
-named as shown, and open a draft PR early. Keep PRs small.
-
-| # | Workstream | Owner | Branch | Contract you build against |
-|---|---|---|---|---|
-| 1 | Narrative engine, scenario format, API, CI *(foundation)* | **Jason Parser** ✅ | `feature/foundation-scaffold` | — |
-| 2 | Scenario writing: Scenes 2 & 3 | _open_ | `narrative/scene-2`, `narrative/scene-3` | [`SCENARIO_FORMAT.md`](SCENARIO_FORMAT.md) |
-| 3 | Companion personalities & dialogue | _open_ | `narrative/companions` | `content/companions.json`, `companion_lines` |
-| 4 | MeTTa / AtomSpace reasoner PoC + evaluation | _open_ | `feature/metta-reasoner` | `src/tqfai/reasoning/base.py`, `tests/eval_cases.json` |
-| 5 | Web / VR client (WebXR or Unity) | _open_ | `client/web-vr` | [`API.md`](API.md), `web/index.html` reference |
-| 6 | Art, audio & mycelial visual direction | _open_ | `art/visual-direction` | `background` keys in scenarios (see below) |
-| 7 | Child safety, privacy, playtest & pitch | _open_ | `safety/review` | [`safety/CONTENT_REVIEW_CHECKLIST.md`](../safety/CONTENT_REVIEW_CHECKLIST.md) |
-
-Colleen (Project Lead) owns narrative direction and final sign-off on scenario content.
+All workstreams follow our [Collaboration Guide](./COLLABORATION.md): please coordinate in the BioCentric Autonomy Lab (BAL) channel and confirm scope with the Project Lead before opening a PR so efforts stay aligned and non-overlapping.
 
 ---
 
-## 2. Scenario writing (Scenes 2 & 3)
-ROADMAP milestone 2 asks for three reviewed scenarios. Scene 1 covers online
-squad conflict. Suggested next themes for pre-teens in social gaming:
-- **Scene 2 – "The Shared Loot"**: dividing a rare drop fairly (shared-resource allocation; *Law of Distribution*).
-- **Scene 3 – "The Stranger's Friend Request"**: an unknown player gets pushy (boundaries, telling a trusted adult; *Power of Attorney Protocol*).
+## Active Contribution Tracks
 
-Done when: `python -m tqfai validate` passes, all endings reachable (tests do this automatically),
-and the safety checklist is signed off.
+### 1. Narrative Design & Dialogue Trees
+* **Focus:** Drafting branching dialogue trees, scene transitions, and Non-Violent Communication (NVC) relational choices for Scene 1 (*Awakening Drift*) and upcoming scenarios.
+* **Key Paths:** `content/scenarios/`, `docs/SCENARIO_FORMAT.md`
 
-## 3. Companion personalities & dialogue
-- Write `companion_lines` for all four archetypes in every scene (currently `default` + a few).
-- Tune `greeting` / `question_style` in `content/companions.json`.
-- Optionally extend `REFLECTIONS` / `OPENERS` in `src/tqfai/reasoning/rules_baseline.py`.
-Rule: companions reflect and ask; they never grade or lecture.
+### 2. Companion Archetypes & Backstories
+* **Focus:** Fleshing out detailed backstories, personality profiles, and reflective (non-preachy) dialogue voices for our companion roster (**Bram, Lumi, Sora, Pogo, and Hoot**).
+* **Key Paths:** `content/companions.json`, `src/tqfai/companions/`
 
-## 4. MeTTa reasoner (decision gate)
-- Implement `MettaReasoner.interpret` in `src/tqfai/reasoning/metta_adapter.py` with `hyperon` (`pip install -e .[metta]`).
-- Encode perspectives from scenario JSON as atoms; reuse `src/logic/*.metta`.
-- Grow `tests/eval_cases.json`, then run `python -m tqfai eval`.
-- Write up correctness / latency / explainability vs the baseline (ROADMAP milestone 3).
-Engine must keep working with `--reasoner baseline`.
+### 3. MeTTa Symbolic Reasoning & Biocentric Rules
+* **Focus:** Developing and evaluating OpenCog Hyperon **MeTTa** predicates, archetype transitions, and non-coercive relational logic alongside the baseline reasoner.
+* **Key Paths:** `src/logic/biocentric_rules.metta`, `src/logic/scene1_archetypes.metta`, `src/tqfai/reasoning/`
 
-## 5. Web / VR client
-- Start from `web/index.html` (plain JS, already talks to the API).
-- Target: WebXR (three.js / A-Frame) so it runs on Quest browsers with no install, or Unity calling the same HTTP API.
-- Render `scene.text`, `scene.companion_line`, `choices`, `state.entropy` (e.g. glitch intensity), `state.connection` (root glow), and `ending.reflection_questions`.
-- Never ask the player for a name, age or any free text.
+### 4. Web/VR Client & Empathy Check-In UI
+* **Focus:** Designing UI mockups and interactive flows for empathy check-ins, companion responses, and world-state feedback in the browser client (and future Web/VR bridge).
+* **Key Paths:** `web/`, `src/tqfai/api/`
 
-## 6. Art, audio & visual direction
-Scenario `background` keys currently used: `orchard_dusk`, `orchard_glitching`,
-`orchard_glowing`, `the_shade`. Deliver one asset set per key (bioluminescent
-palette, Wise Owl guide), plus an entropy→glitch and connection→glow mapping
-for the client team. Keep a `docs/ART_DIRECTION.md`.
+### 5. Playtesting & Scenario Validation
+* **Focus:** Running end-to-end terminal and browser playtests of initial scene flows, verifying ending reachability, and checking alignment with relational safety checklists.
+* **Key Paths:** `tests/`, `safety/`
 
-## 7. Safety, privacy, playtest & pitch
-- Run the content checklist on every scenario PR.
-- Draft the consent / adult-oversight note for playtests (ROADMAP milestone 0).
-- Run 3–5 short playtests; record observations, not personal data.
-- Own the demo script and submission video for the hackathon.
+---
+
+## Governance & Attribution
+* **Project Lead:** Colleen Pridemore (BioCentric Autonomy Lab)
+* **Advisor:** Khellar Crawford — sNET Senior Developer
+* **Task Coordination:** Please check in via the BAL Telegram group or open an issue referencing the track above before starting work on a new branch.
