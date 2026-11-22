@@ -52,7 +52,7 @@ See [Team Workstreams](./docs/WORKSTREAMS.md) for scope, key paths, governance, 
 ## Repository map
 
 | Path | Purpose |
-|---|---|
+| --- | --- |
 | `content/scenarios/` | Scenario data: scenes, choices, and endings ([format](./docs/SCENARIO_FORMAT.md)). |
 | `content/companions.json` | Companion archetypes and configuration. |
 | `src/tqfai/` | Engine, scenario loader and validator, companions, reasoning, sessions, CLI, and API. |
