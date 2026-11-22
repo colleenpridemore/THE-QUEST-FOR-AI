@@ -16,6 +16,14 @@ This repository contains the playable scenario engine, companion system, reasoni
 
 The foundation and first scenario are playable end to end. Scenario content, companion definitions, the engine, API, tests, and CI are in place. The project roadmap and open workstreams describe what is planned next; proposed or experimental capabilities should not be read as shipped features.
 
+## Suggested tasks for collaborators
+
+ * Draft comprehensive dialogue trees
+ * Create detailed character backstory and personality profiles
+ * Design UI mockups for empathy check ins
+ * Outline narrative branching scenarios
+ * Playtest initial scene flows
+
 ## Quick start
 
 Requires Python 3.10 or later. The core engine uses the Python standard library.
