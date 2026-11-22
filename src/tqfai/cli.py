@@ -1,9 +1,13 @@
 """Command line entry point.
 
-    python -m tqfai play [--scenario ID] [--companion ID]   play in the terminal
+    python -m tqfai play [--reasoner auto|metta|baseline]  play in the terminal
     python -m tqfai validate                                 check all scenario files
     python -m tqfai serve [--port 8787]                      JSON API for web/VR clients
     python -m tqfai eval                                     baseline vs MeTTa on fixed cases
+
+Automatic reasoning selects OpenCog Hyperon MeTTa when installed and falls back
+to the deterministic stdlib baseline otherwise. Use ``--reasoner baseline`` to
+force the fallback.
 """
 
 from __future__ import annotations
@@ -97,7 +101,7 @@ def cmd_serve(args) -> int:
 
 
 def cmd_eval(_args) -> int:
-    """Decision-gate harness: run fixed cases through each reasoner and compare."""
+    """Compare both reasoners on the fixed benchmark cases."""
     companions = CompanionRegistry.load()
     scenarios = load_all(SCENARIO_DIR)
     cases = json.loads((REPO_ROOT / "tests" / "eval_cases.json").read_text(encoding="utf-8"))["cases"]
@@ -121,12 +125,12 @@ def main(argv: list[str] | None = None) -> int:
     pp = sub.add_parser("play")
     pp.add_argument("--scenario")
     pp.add_argument("--companion")
-    pp.add_argument("--reasoner", default="baseline", choices=["baseline", "metta"])
+    pp.add_argument("--reasoner", default="auto", choices=["auto", "baseline", "metta"])
     sub.add_parser("validate")
     ps = sub.add_parser("serve")
     ps.add_argument("--host", default="127.0.0.1")
     ps.add_argument("--port", type=int, default=8787)
-    ps.add_argument("--reasoner", default="baseline", choices=["baseline", "metta"])
+    ps.add_argument("--reasoner", default="auto", choices=["auto", "baseline", "metta"])
     sub.add_parser("eval")
     args = p.parse_args(argv)
     return {"play": cmd_play, "validate": cmd_validate, "serve": cmd_serve, "eval": cmd_eval}[args.cmd](args)

@@ -1,14 +1,15 @@
 """Deterministic narrative engine.
 
-Same scenario + same companion + same choices  ->  same outcome, every time.
-Clients (CLI, web, VR) only ever see the dicts returned by ``view()`` / ``choose()``;
-that dict shape is the client contract documented in docs/API.md.
+Same scenario + same companion + same choices -> same story outcome. Reasoning
+selection is automatic: OpenCog Hyperon MeTTa when available, otherwise the
+stdlib RulesBaseline fallback. Clients (CLI, web, VR) consume the dict contract
+returned by ``view()`` / ``choose()`` as documented in docs/API.md.
 """
 
 from __future__ import annotations
 
 from ..companions import CompanionRegistry
-from ..reasoning import Reasoner, RulesBaseline
+from ..reasoning import Reasoner, get_reasoner
 from ..scenario import Ending, Scenario, Scene
 from ..session import ReflectionEntry, Session
 
@@ -28,7 +29,7 @@ class NarrativeEngine:
     ):
         self.scenario = scenario
         self.companions = companions or CompanionRegistry.load()
-        self.reasoner = reasoner or RulesBaseline()
+        self.reasoner = reasoner if reasoner is not None else get_reasoner()
 
     # -- lifecycle ---------------------------------------------------------
     def start(self, companion_id: str) -> Session:

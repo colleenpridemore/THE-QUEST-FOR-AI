@@ -1,13 +1,10 @@
-"""MeTTa / AtomSpace reasoner (proof of concept) - OWNED BY WORKSTREAM 4.
+"""OpenCog Hyperon MeTTa adapter: TQFAI's core symbolic reasoning layer.
 
-Status: scaffold. It loads the existing ``src/logic/*.metta`` files into a Hyperon
-MeTTa runner when the optional ``hyperon`` package is installed, and otherwise
-falls back to the rules baseline so the game always works.
-
-TODO (Workstream 4):
-  1. Encode scene/choice perspectives as atoms, e.g. ``(Perspective c_ask_pip curiosity)``.
-  2. Write a MeTTa query that returns the companion's interpretation + uncertainty.
-  3. Run ``python -m tqfai eval`` and compare against the baseline (decision gate).
+When Hyperon is installed, this adapter creates a MeTTa runner and loads every
+``*.metta`` rule set in ``src/logic/`` (including the biocentric governance and
+Scene 1 archetype rules). Without Hyperon, it preserves playability through the
+stdlib ``RulesBaseline`` fallback. The MeTTa interpretation query bridge is still
+being implemented; at present, user-facing interpretation content is baseline-backed.
 """
 
 from __future__ import annotations
@@ -20,7 +17,7 @@ from ..scenario import Choice, Scene
 from .base import Interpretation
 from .rules_baseline import RulesBaseline
 
-try:  # optional dependency
+try:
     from hyperon import MeTTa  # type: ignore
 
     HYPERON_AVAILABLE = True
@@ -30,6 +27,8 @@ except Exception:  # pragma: no cover - depends on environment
 
 
 class MettaReasoner:
+    """Initialize Hyperon rules when available; retain baseline interpretation fallback."""
+
     name = "metta"
 
     def __init__(self, logic_dir: str | Path | None = None):
@@ -43,13 +42,13 @@ class MettaReasoner:
 
     @property
     def active(self) -> bool:
+        """Whether the Hyperon runtime was initialized and rule sets loaded."""
         return self.metta is not None
 
     def interpret(
         self, scene: Scene, choice: Choice, state: dict[str, int], companion: Companion
     ) -> Interpretation:
         result = self.fallback.interpret(scene, choice, state, companion)
-        # TODO(Workstream 4): replace with a real AtomSpace query, e.g.
-        #   self.metta.run(f"!(interpret {choice.id} {companion.id})")
+        # TODO: query the loaded AtomSpace rules for a symbolic interpretation.
         result.source = "metta" if self.active else "metta(fallback:baseline)"
         return result

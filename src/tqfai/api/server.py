@@ -1,16 +1,8 @@
 """Minimal JSON HTTP API for web / WebXR / Unity clients (stdlib only).
 
-    python -m tqfai serve --port 8787
-
-Endpoints (see docs/API.md):
-    GET  /health
-    GET  /companions
-    GET  /scenarios
-    POST /sessions                {"scenario_id": "...", "companion_id": "..."}
-    GET  /sessions/<id>
-    POST /sessions/<id>/choose    {"choice_id": "..."}
-
-Sessions live in memory only and vanish when the server stops (privacy by design).
+The service selects OpenCog Hyperon MeTTa automatically when installed and
+otherwise uses the deterministic stdlib fallback. Pass ``reasoner="baseline"``
+to force dependency-free fallback behavior.
 """
 
 from __future__ import annotations
@@ -32,7 +24,7 @@ MAX_SESSIONS = 500
 class GameService:
     """Transport-agnostic service; the HTTP handler is a thin wrapper around it."""
 
-    def __init__(self, scenario_dir: str | Path = SCENARIO_DIR, reasoner: str = "baseline"):
+    def __init__(self, scenario_dir: str | Path = SCENARIO_DIR, reasoner: str = "auto"):
         self.companions = CompanionRegistry.load()
         self.scenarios = load_all(scenario_dir)
         self.reasoner = get_reasoner(reasoner)
@@ -73,7 +65,7 @@ def make_handler(service: GameService):
             body = json.dumps(payload, ensure_ascii=False).encode()
             self.send_response(code)
             self.send_header("Content-Type", "application/json; charset=utf-8")
-            self.send_header("Access-Control-Allow-Origin", "*")  # dev convenience for web/VR clients
+            self.send_header("Access-Control-Allow-Origin", "*")
             self.send_header("Access-Control-Allow-Headers", "Content-Type")
             self.send_header("Content-Length", str(len(body)))
             self.end_headers()
@@ -120,16 +112,16 @@ def make_handler(service: GameService):
             except EngineError as e:
                 return self._send(400, {"error": str(e)})
 
-        def log_message(self, fmt, *args):  # quieter logs; never log bodies
+        def log_message(self, fmt, *args):
             pass
 
     return Handler
 
 
-def serve(host: str = "127.0.0.1", port: int = 8787, reasoner: str = "baseline") -> None:
+def serve(host: str = "127.0.0.1", port: int = 8787, reasoner: str = "auto") -> None:
     service = GameService(reasoner=reasoner)
     httpd = ThreadingHTTPServer((host, port), make_handler(service))
-    print(f"TQFAI API on http://{host}:{port}  ({len(service.scenarios)} scenario(s), reasoner={reasoner})")
+    print(f"TQFAI API on http://{host}:{port}  ({len(service.scenarios)} scenario(s), reasoner={service.reasoner.name})")
     try:
         httpd.serve_forever()
     except KeyboardInterrupt:
