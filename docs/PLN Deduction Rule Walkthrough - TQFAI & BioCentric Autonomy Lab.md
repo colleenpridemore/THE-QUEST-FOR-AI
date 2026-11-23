@@ -11,7 +11,6 @@ a
 (\$cAC    (\* (safe-c \$cAB) (safe-c \$cBC))))  
 (STV \$sAC \$cAC)))
 
-```
 
 ## 1. The Big Picture: Chaining Two Links (A -> B and B -> C)
 
@@ -61,5 +60,4 @@ Because neither link is 100% certain in a living system, PLN tracks two numbers 
 * `src/logic/pln_empathy.metta`: Uses PLN deduction (the snippet above) to chain two inferential links (A -> B and B -> C), such as chaining IONATION® signal -> NVC/Biocentric need with NVC/Biocentric need -> relational repair outcome.
 
 Via Gemini3.5 and Colleen Pridemore 2026.11.23
-```
 
