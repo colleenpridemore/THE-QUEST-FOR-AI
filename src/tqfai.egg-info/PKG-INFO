@@ -1,9 +1,11 @@
+# Package Information
+
 Metadata-Version: 2.4
 Name: tqfai
 Version: 0.1.0
 Summary: The Quest for AI / The Agency of Mushrooms: cooperative narrative engine for pre-teen social-gaming resilience
 License: MIT License
-        
+
         Copyright (c) 2026 Colleen Pridemore
         
         Permission is hereby granted, free of charge, to any person obtaining a copy
@@ -33,7 +35,7 @@ Provides-Extra: metta
 Requires-Dist: hyperon; extra == "metta"
 Dynamic: license-file
 
-# The Quest for AI (TQFAI)
+## The Quest for AI (TQFAI)
 
 **The Quest for AI is a cooperative narrative RPG and scenario simulator for people and AI companions exploring difficult choices together.** Players encounter interpersonal conflicts and ethical dilemmas, make decisions, and see how those choices affect a shared story world. Built in the BioCentric Autonomy Lab / SingularityNET ecosystem, TQFAI centers relational autonomy, biocentric governance, and collaborative reasoning.
 
@@ -55,20 +57,16 @@ The foundation and first scenario are playable end to end. Scenario content, com
 
 Requires Python 3.10 or later. The core engine and deterministic fallback use the Python standard library. Install the optional Hyperon runtime to activate the MeTTa reasoning layer automatically:
 
-```bash
-pip install -e ".[metta]"
-python -m tqfai validate
-python -m tqfai play
-python -m tqfai serve
-python -m unittest discover -s tests
-```
+        pip install -e ".[metta]"
+        python -m tqfai validate
+        python -m tqfai play
+        python -m tqfai serve
+        python -m unittest discover -s tests
 
 Without the `metta` extra, play and serve automatically use `RulesBaseline`. To explicitly select the deterministic fallback even when Hyperon is installed, pass `--reasoner baseline` to `play` or `serve`:
 
-```bash
-python -m tqfai play --reasoner baseline
-python -m tqfai serve --reasoner baseline
-```
+        python -m tqfai play --reasoner baseline
+        python -m tqfai serve --reasoner baseline
 
 Open `web/index.html` to try the reference browser client while the API is running.
 
