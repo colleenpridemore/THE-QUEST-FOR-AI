@@ -1,6 +1,11 @@
 ; =====================================================================
 ; THE QUEST FOR AI (TQFAI) - SCENARIO EVALUATION & GOVERNANCE RULES
+; Upstream Reference: Darshana Patel (IONATION®) & github.com/colleenpridemore/IONATION
+; Provenance: Via Gemini3.5 and Colleen Pridemore 2026.11.23
 ; =====================================================================
+
+; --- Import IONATION® Empathy Bridge ---
+!(import! &self ionation_empathy_bridge)
 
 ; --- Types ---
 (: ScenarioChoice Type)
@@ -8,6 +13,12 @@
 (: ExtractiveStrategy Type)
 (: MycorrhizalStrategy Type)
 (: STV Type)
+(: BiocentricPrinciple Type)
+
+(: principle-non-extraction BiocentricPrinciple)
+(: principle-relational-reciprocity BiocentricPrinciple)
+(: principle-attuned-stewardship BiocentricPrinciple)
+(: principle-shared-flourishing BiocentricPrinciple)
 
 ; --- Sequencing Helper ---
 (= (seq2 $a $b) $b)
@@ -77,3 +88,25 @@
           (seq2
             (ExecuteProsocialScenarioBranch $nodeId $choice)
             (ScenarioOutcome $nodeId $choice ProsocialActive $resonanceAtom)))))
+
+; 6. Biocentric Stewardship Axioms ("Gardeners, Not Exhibits")
+; Maps IONATION® NVC Needs onto Biocentric Relational Principles
+(= (bind-biocentric-principle need-safety) principle-attuned-stewardship)
+(= (bind-biocentric-principle need-dignity) principle-non-extraction)
+(= (bind-biocentric-principle need-belonging) principle-relational-reciprocity)
+(= (bind-biocentric-principle need-autonomy) principle-non-extraction)
+(= (bind-biocentric-principle need-co-creation) principle-shared-flourishing)
+
+; 7. Unified Biocentric + IONATION® Encounter Gate
+(= (evaluate-biocentric-encounter $agent $dominant-ion $intensity $candidate-action)
+   (let* (($qualia (map-ion-qualia $dominant-ion $intensity))
+          ($need (infer-nvc-need $qualia))
+          ($principle (bind-biocentric-principle $need))
+          ($gate (moral-generator-gate $qualia $candidate-action)))
+     (biocentric-evaluation
+       (agent $agent)
+       (ion-signal $dominant-ion $intensity)
+       (qualia $qualia)
+       (nvc-need $need)
+       (biocentric-anchor $principle)
+       (gate-decision $gate))))
