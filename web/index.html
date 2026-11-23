@@ -1,86 +1,465 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TQFAI – Reference Client</title>
-<!--
-  Reference 2D client for Workstream 5. Talks to `python -m tqfai serve`.
-  Open this file in a browser (or `python -m http.server -d web 8000`).
-  Replace with WebXR / Unity, keeping the same API calls.
--->
-<style>
-  :root { --bg:#0b1020; --panel:#141b33; --ink:#e8ecff; --muted:#9aa5d1; --glow:#5ef2c8; --heat:#ff7a7a; }
-  * { box-sizing:border-box; }
-  body { margin:0; font:16px/1.5 system-ui, sans-serif; background:var(--bg); color:var(--ink); }
-  main { max-width:720px; margin:0 auto; padding:24px 16px; }
-  h1 { font-size:1.4rem; color:var(--glow); margin:0 0 4px; }
-  .panel { background:var(--panel); border-radius:12px; padding:16px; margin:12px 0; }
-  .muted { color:var(--muted); font-size:.9rem; }
-  .companion { border-left:3px solid var(--glow); padding-left:10px; font-style:italic; }
-  button { display:block; width:100%; text-align:left; margin:8px 0; padding:12px; border-radius:10px;
-           border:1px solid #2b3766; background:#1b2446; color:var(--ink); font-size:1rem; cursor:pointer; }
-  button:hover { border-color:var(--glow); }
-  .meters { display:flex; gap:16px; font-size:.85rem; color:var(--muted); }
-  .bar { height:6px; border-radius:3px; background:#26305a; margin-top:4px; overflow:hidden; }
-  .bar > i { display:block; height:100%; }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08091a">
+  <title>The Quest for AI</title>
+  <style>
+    :root {
+      --blue: #0022ff;
+      --violet: #8a2be2;
+      --cyan: #72e7ff;
+      --mint: #91ffd8;
+      --pink: #ff99dd;
+      --ink: #f7f7ff;
+      --muted: #aaaecb;
+      --night: #08091a;
+      --panel: rgba(17, 18, 48, .82);
+      --line: rgba(160, 170, 255, .14);
+    }
+    * { box-sizing: border-box; }
+    html { min-height: 100%; background: var(--night); }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font: 16px/1.5 Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 76% 20%, rgba(0, 34, 255, .24), transparent 27rem),
+        radial-gradient(circle at 18% 82%, rgba(138, 43, 226, .14), transparent 24rem),
+        linear-gradient(135deg, #090a1d 0%, #090a18 58%, #100925 100%);
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed; inset: 0; pointer-events: none; opacity: .15;
+      background-image:
+        linear-gradient(rgba(114, 231, 255, .12) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(114, 231, 255, .12) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: linear-gradient(to bottom, transparent, black 30%, black 75%, transparent);
+    }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    .shell { min-height: 100vh; display: grid; grid-template-columns: 232px minmax(0, 1fr); }
+    .sidebar {
+      position: relative; z-index: 10; min-height: 100vh; padding: 28px 22px;
+      border-right: 1px solid var(--line);
+      background: rgba(7, 8, 24, .72);
+      backdrop-filter: blur(18px);
+      display: flex; flex-direction: column;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 800; letter-spacing: -.02em; }
+    .brand-mark {
+      width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center;
+      background: linear-gradient(135deg, var(--blue), var(--violet));
+      box-shadow: 0 0 28px rgba(0, 34, 255, .55);
+    }
+    .brand-mark svg { width: 23px; }
+    .brand span { max-width: 130px; line-height: 1.05; }
+    .quest-nav { margin-top: 44px; display: grid; gap: 7px; }
+    .nav-item {
+      width: 100%; border: 0; border-radius: 10px; padding: 11px 12px;
+      background: transparent; color: var(--muted); text-align: left;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .nav-item.active { color: white; background: rgba(0, 34, 255, .16); }
+    .nav-dot { width: 7px; height: 7px; border-radius: 50%; background: #555c89; }
+    .nav-item.active .nav-dot { background: var(--cyan); box-shadow: 0 0 12px var(--cyan); }
+    .guide-card {
+      margin-top: auto; border: 1px solid var(--line); border-radius: 16px; padding: 14px;
+      background: linear-gradient(145deg, rgba(0,34,255,.12), rgba(138,43,226,.08));
+    }
+    .guide-row { display: flex; align-items: center; gap: 10px; }
+    .hoot {
+      width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center;
+      background: radial-gradient(circle at 50% 42%, #dfd4ff 0 18%, #7c67be 19% 39%, #322668 40% 62%, #11152f 63%);
+      box-shadow: 0 0 22px rgba(138,43,226,.38);
+      font-size: 24px;
+    }
+    .guide-card small { color: var(--muted); display: block; }
+    .guide-card strong { font-size: 14px; }
+    .main { min-width: 0; min-height: 100vh; position: relative; z-index: 1; }
+    .topbar {
+      height: 86px; display: flex; align-items: center; justify-content: space-between;
+      padding: 0 38px; border-bottom: 1px solid var(--line);
+    }
+    .eyebrow { color: var(--cyan); text-transform: uppercase; letter-spacing: .16em; font-size: 11px; font-weight: 800; }
+    .topbar h1 { margin: 3px 0 0; font-size: 20px; letter-spacing: -.02em; }
+    .status { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 12px; }
+    .status i { width: 8px; height: 8px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 12px var(--mint); }
+    .content { width: min(1120px, calc(100% - 76px)); margin: 34px auto 48px; }
+    .intro-grid { display: grid; grid-template-columns: 1fr 300px; gap: 20px; align-items: start; }
+    .hero-panel {
+      min-height: 520px; border: 1px solid var(--line); border-radius: 22px; overflow: hidden;
+      background: linear-gradient(145deg, rgba(18,20,55,.94), rgba(10,11,32,.94));
+      box-shadow: 0 24px 70px rgba(0,0,0,.24);
+      position: relative;
+    }
+    .hero-art {
+      height: 230px; position: relative; overflow: hidden;
+      background:
+        radial-gradient(circle at 52% 105%, rgba(114,231,255,.26), transparent 17rem),
+        linear-gradient(145deg, #10144f 0%, #17105b 55%, #391167 100%);
+    }
+    .hero-art::before {
+      content: ""; position: absolute; inset: 0;
+      background:
+        repeating-radial-gradient(ellipse at 50% 110%, transparent 0 34px, rgba(114,231,255,.13) 35px 36px);
+      transform: perspective(300px) rotateX(58deg) scale(1.5) translateY(55px);
+    }
+    .moon { position:absolute; width:84px; height:84px; border-radius:50%; right:14%; top:28px;
+      background:linear-gradient(135deg,#9eeaff,#5a6cff); box-shadow:0 0 55px rgba(114,231,255,.55); opacity:.82; }
+    .roots { position:absolute; left:8%; right:8%; bottom:-18px; height:110px; border-radius:50%;
+      border:2px solid rgba(145,255,216,.35); box-shadow:0 -7px 40px rgba(145,255,216,.12); }
+    .hero-copy { padding: 26px 30px 30px; }
+    .hero-copy h2 { max-width: 680px; margin: 8px 0 10px; font-size: clamp(28px, 4vw, 48px); line-height: 1.02; letter-spacing: -.045em; }
+    .hero-copy p { max-width: 650px; margin: 0 0 22px; color: #c2c5df; }
+    .primary {
+      border: 0; border-radius: 10px; min-height: 46px; padding: 12px 18px; color: white;
+      background: linear-gradient(135deg, var(--blue), #5c35df);
+      box-shadow: 0 12px 34px rgba(0,34,255,.26);
+      font-weight: 800;
+    }
+    .primary:hover { filter: brightness(1.12); transform: translateY(-1px); }
+    .side-card { border: 1px solid var(--line); border-radius: 18px; background: var(--panel); padding: 18px; }
+    .side-card h3 { margin: 0 0 14px; font-size: 13px; text-transform: uppercase; letter-spacing: .12em; }
+    .companion-grid { display: grid; gap: 9px; }
+    .companion-option {
+      display: grid; grid-template-columns: 48px 1fr 18px; align-items: center; gap: 11px;
+      width: 100%; border: 1px solid transparent; border-radius: 12px; padding: 8px;
+      color: var(--ink); background: rgba(255,255,255,.025); text-align: left;
+    }
+    .companion-option:hover, .companion-option.selected { border-color: rgba(114,231,255,.38); background: rgba(114,231,255,.07); }
+    .avatar {
+      width: 48px; height: 48px; border-radius: 13px; display: grid; place-items: center;
+      font-size: 21px; overflow: hidden;
+      background: linear-gradient(145deg, rgba(0,34,255,.6), rgba(138,43,226,.5));
+      border: 1px solid rgba(255,255,255,.1);
+    }
+    .companion-option strong { display:block; font-size:14px; }
+    .companion-option small { color:var(--muted); display:block; line-height:1.25; }
+    .chev { color: var(--cyan); font-size: 18px; }
+
+    .game-layout { display: grid; grid-template-columns: 190px minmax(0, 1fr) 240px; gap: 18px; align-items: stretch; }
+    .panel { border: 1px solid var(--line); border-radius: 18px; background: var(--panel); backdrop-filter: blur(16px); }
+    .journey { padding: 18px 14px; }
+    .journey h3 { margin: 0 12px 18px; font-size: 12px; text-transform: uppercase; letter-spacing:.12em; color:var(--muted); }
+    .steps { display:grid; gap:4px; }
+    .step { display:flex; gap:10px; align-items:center; min-height:42px; color:var(--muted); font-size:13px; }
+    .step-num { width:28px; height:28px; border-radius:50%; border:1px solid var(--line); display:grid; place-items:center; font-size:11px; }
+    .step.done .step-num { color:#09132a; background:var(--mint); border-color:var(--mint); }
+    .step.active { color:white; }
+    .step.active .step-num { background:var(--blue); border-color:#637cff; box-shadow:0 0 20px rgba(0,34,255,.5); }
+    .scene-panel { min-height: 560px; display:flex; flex-direction:column; overflow:hidden; }
+    .scene-art { height:180px; position:relative; overflow:hidden; background:linear-gradient(145deg,#11184c,#3a165d); }
+    .scene-art.glitching { background:linear-gradient(145deg,#351052,#681a68 65%,#11184c); }
+    .scene-art.shade { background:linear-gradient(145deg,#071b55,#102b78 55%,#3d2587); }
+    .scene-art.glowing { background:linear-gradient(145deg,#0a3d68,#1c2ca2 55%,#5b24a4); }
+    .scene-art::after { content:""; position:absolute; inset:0; background:repeating-radial-gradient(ellipse at 50% 100%,transparent 0 24px,rgba(114,231,255,.14) 25px 26px); }
+    .scene-content { padding:24px 28px 28px; display:flex; flex-direction:column; flex:1; }
+    .scene-title { margin:0 0 8px; font-size:12px; color:var(--cyan); text-transform:uppercase; letter-spacing:.15em; }
+    .scene-text { margin:0 0 18px; color:#dedff0; font-size:16px; }
+    .reaction { min-height:38px; margin:-4px 0 12px; color:var(--mint); font-size:13px; }
+    .choices { margin-top:auto; display:grid; gap:8px; }
+    .choice {
+      width:100%; min-height:58px; border:1px solid var(--line); border-radius:12px; padding:11px 14px;
+      background:rgba(255,255,255,.035); color:white; text-align:left; display:flex; align-items:center; justify-content:space-between;
+    }
+    .choice:hover { border-color:rgba(114,231,255,.55); background:rgba(0,34,255,.12); transform:translateX(2px); }
+    .choice span:last-child { color:var(--cyan); }
+    .companion-panel { padding:18px; }
+    .companion-head { display:flex; gap:12px; align-items:center; }
+    .companion-head .avatar { width:58px; height:58px; border-radius:16px; }
+    .companion-head h3 { margin:0; }
+    .companion-head small { color:var(--muted); }
+    .bubble { margin:18px 0; border-radius:14px 14px 14px 4px; padding:14px; background:rgba(138,43,226,.12); border:1px solid rgba(138,43,226,.22); font-size:13px; }
+    .meters { display:grid; gap:14px; margin-top:18px; }
+    .meter-top { display:flex; justify-content:space-between; font-size:12px; color:var(--muted); margin-bottom:6px; }
+    .meter-track { height:7px; border-radius:99px; background:rgba(255,255,255,.07); overflow:hidden; }
+    .meter-track i { display:block; height:100%; border-radius:99px; transition:width .5s ease; }
+    .ending-reflections { margin:14px 0 20px; padding-left:18px; color:#cfd1e6; }
+    .ending-reflections li { margin:7px 0; }
+    .hidden { display:none !important; }
+    .error { color:#ffc1d6; }
+    @media (max-width: 980px) {
+      .shell { grid-template-columns: 74px minmax(0,1fr); }
+      .sidebar { padding:24px 13px; align-items:center; }
+      .brand span, .nav-item span, .guide-card small, .guide-card strong { display:none; }
+      .quest-nav { width:100%; }
+      .nav-item { justify-content:center; }
+      .guide-card { padding:8px; }
+      .intro-grid { grid-template-columns:1fr; }
+      .companion-grid { grid-template-columns:repeat(2,1fr); }
+      .game-layout { grid-template-columns:1fr 220px; }
+      .journey { display:none; }
+    }
+    @media (max-width: 680px) {
+      .shell { display:block; }
+      .sidebar { min-height:64px; height:64px; position:fixed; left:0; right:0; bottom:0; top:auto; border-right:0; border-top:1px solid var(--line); flex-direction:row; justify-content:center; padding:8px 12px; }
+      .brand, .guide-card { display:none; }
+      .quest-nav { margin:0; display:flex; width:100%; justify-content:space-around; }
+      .nav-item { width:44px; height:44px; padding:0; }
+      .main { padding-bottom:64px; }
+      .topbar { height:70px; padding:0 18px; }
+      .status { display:none; }
+      .content { width:calc(100% - 28px); margin:18px auto 30px; }
+      .hero-art { height:180px; }
+      .hero-copy { padding:22px 18px 24px; }
+      .hero-copy h2 { font-size:34px; }
+      .companion-grid { grid-template-columns:1fr; }
+      .game-layout { grid-template-columns:1fr; }
+      .companion-panel { order:-1; }
+      .scene-panel { min-height:530px; }
+      .scene-art { height:140px; }
+      .scene-content { padding:20px 18px; }
+    }
+  </style>
 </head>
 <body>
-<main>
-  <h1>The Quest for AI 🍄🦉</h1>
-  <div class="muted">Reference client · API: <span id="api"></span></div>
-  <div id="app" class="panel">Loading…</div>
-</main>
-<script>
-const API = new URLSearchParams(location.search).get("api") || "http://127.0.0.1:8787";
-document.getElementById("api").textContent = API;
-const app = document.getElementById("app");
-let sessionId = null;
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 20V9m0 5c-4 0-7-2.7-7-6 4 0 7 2.7 7 6Zm0-3c4 0 7-2.7 7-6-4 0-7 2.7-7 6Z" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <span>The Quest for AI</span>
+      </div>
+      <nav class="quest-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-nav="quest"><i class="nav-dot"></i><span>Quest</span></button>
+        <button class="nav-item" data-nav="companions"><i class="nav-dot"></i><span>Companions</span></button>
+        <button class="nav-item" data-nav="journal"><i class="nav-dot"></i><span>Journey</span></button>
+      </nav>
+      <div class="guide-card">
+        <div class="guide-row"><div class="hoot">🦉</div><div><small>Overarching guide</small><strong>Hoot</strong></div></div>
+      </div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <div><div class="eyebrow">Co-op alignment quest</div><h1 id="pageTitle">Awakening Drift</h1></div>
+        <div class="status"><i></i><span id="apiStatus">Connecting to network</span></div>
+      </header>
+      <div class="content">
+        <section id="landing">
+          <div class="intro-grid">
+            <article class="hero-panel">
+              <div class="hero-art"><div class="moon"></div><div class="roots"></div></div>
+              <div class="hero-copy">
+                <div class="eyebrow">01 · The first trial</div>
+                <h2 id="scenarioTitle">The Lagging Teammate</h2>
+                <p id="scenarioSummary">Loading scenario from the Root Network…</p>
+                <button class="primary" id="beginButton" disabled>Choose a companion</button>
+              </div>
+            </article>
+            <aside class="side-card">
+              <h3>Your companion</h3>
+              <div class="companion-grid" id="companionGrid"></div>
+            </aside>
+          </div>
+        </section>
 
-const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
-async function call(method, path, body) {
-  const r = await fetch(API + path, { method, headers: { "Content-Type": "application/json" }, body: body && JSON.stringify(body) });
-  const j = await r.json();
-  if (!r.ok) throw new Error(j.error || "Something went wrong");
-  return j;
-}
-function meter(label, value, color) {
-  return el("div", { style: "flex:1" }, `${label} ${value}/10`,
-    el("div", { className: "bar" }, el("i", { style: `width:${value * 10}%;background:${color}` })));
-}
+        <section id="game" class="hidden">
+          <div class="game-layout">
+            <aside class="journey panel">
+              <h3>Quest path</h3>
+              <div class="steps">
+                <div class="step active"><i class="step-num">1</i><span>Awaken</span></div>
+                <div class="step"><i class="step-num">2</i><span>Listen</span></div>
+                <div class="step"><i class="step-num">3</i><span>Connect</span></div>
+                <div class="step"><i class="step-num">4</i><span>Converge</span></div>
+              </div>
+            </aside>
+            <article class="scene-panel panel">
+              <div class="scene-art" id="sceneArt"></div>
+              <div class="scene-content">
+                <div class="scene-title" id="sceneTitle">The orchard</div>
+                <p class="scene-text" id="sceneText"></p>
+                <div class="reaction" id="reaction"></div>
+                <div class="choices" id="choices"></div>
+              </div>
+            </article>
+            <aside class="companion-panel panel" id="companionPanel"></aside>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script>
+    const API = new URLSearchParams(location.search).get("api") || "http://127.0.0.1:8787";
+    const app = document.getElementById("landing");
+    let sessionId = null;
+    let selectedCompanion = null;
+    let companions = [];
+    let scenario = null;
 
-async function pickCompanion() {
-  const [{ companions }, { scenarios }] = await Promise.all([call("GET", "/companions"), call("GET", "/scenarios")]);
-  const sc = scenarios[0];
-  app.replaceChildren(el("h2", {}, sc.title), el("p", {}, sc.summary), el("p", { className: "muted" }, "Choose your AI partner:"),
-    ...companions.map(c => el("button", { onclick: () => start(sc.id, c.id) }, `${c.name} — ${c.title}`)));
-}
-async function start(scenarioId, companionId) { render(await call("POST", "/sessions", { scenario_id: scenarioId, companion_id: companionId })); }
-async function choose(id) { render(await call("POST", `/sessions/${sessionId}/choose`, { choice_id: id })); }
+    const avatarMap = {
+      Protector: "🛡️",
+      Bookworm: "📚",
+      ScientificallyAttuned: "🫶",
+      ClassClown: "✨"
+    };
+    const el = (tag, props = {}, ...kids) => {
+      const node = Object.assign(document.createElement(tag), props);
+      node.append(...kids);
+      return node;
+    };
+    async function call(method, path, body) {
+      const response = await fetch(API + path, {
+        method,
+        headers: { "Content-Type": "application/json" },
+        body: body ? JSON.stringify(body) : undefined
+      });
+      const payload = await response.json();
+      if (!response.ok) throw new Error(payload.error || "The Root Network did not respond.");
+      return payload;
+    }
+    function meter(label, value, color) {
+      const bounded = Math.max(-2, Math.min(10, Number(value) || 0));
+      const percent = bounded < 0 ? 0 : bounded * 10;
+      return el("div", {},
+        el("div", { className: "meter-top" }, el("span", {}, label), el("strong", {}, `${bounded}/10`)),
+        el("div", { className: "meter-track" }, el("i", { style: `width:${percent}%;background:${color};box-shadow:0 0 10px ${color}` }))
+      );
+    }
+    function companionCard(companion) {
+      const card = el("button", {
+        className: `companion-option${selectedCompanion?.id === companion.id ? " selected" : ""}`,
+        onclick: () => {
+          selectedCompanion = companion;
+          document.querySelectorAll(".companion-option").forEach((node, index) => node.classList.toggle("selected", companions[index]?.id === companion.id));
+          document.getElementById("beginButton").disabled = false;
+          document.getElementById("beginButton").textContent = `Enter with ${companion.name}`;
+        }
+      },
+        el("span", { className: "avatar" }, avatarMap[companion.id] || "✨"),
+        el("span", {}, el("strong", {}, companion.name), el("small", {}, companion.title)),
+        el("span", { className: "chev" }, "›")
+      );
+      return card;
+    }
+    async function start() {
+      if (!selectedCompanion || !scenario) return;
+      try {
+        render(await call("POST", "/sessions", { scenario_id: scenario.id, companion_id: selectedCompanion.id }));
+      } catch (error) {
+        document.getElementById("apiStatus").textContent = error.message;
+      }
+    }
+    async function choose(choiceId) {
+      try {
+        render(await call("POST", `/sessions/${sessionId}/choose`, { choice_id: choiceId }));
+      } catch (error) {
+        document.getElementById("reaction").textContent = error.message;
+        document.getElementById("reaction").className = "reaction error";
+      }
+    }
+    function render(view) {
+      sessionId = view.session_id;
+      document.getElementById("landing").classList.add("hidden");
+      document.getElementById("game").classList.remove("hidden");
+      document.getElementById("pageTitle").textContent = view.scenario.title;
 
-function render(v) {
-  sessionId = v.session_id;
-  const kids = [el("div", { className: "meters" },
-    meter("Entropy", v.state.entropy, "var(--heat)"), meter("Connection", v.state.connection, "var(--glow)"))];
-  if (v.last) {
-    if (v.last.reaction) kids.push(el("p", { className: "muted" }, v.last.reaction));
-    kids.push(el("p", { className: "companion" }, `${v.companion.name}: “${v.last.companion_note}”`));
-  }
-  if (v.finished) {
-    const e = v.ending;
-    kids.push(el("h2", {}, e.title), el("p", {}, e.text), el("p", { className: "muted" }, "Things to think about:"),
-      el("ul", {}, ...e.reflection_questions.map(q => el("li", {}, q))),
-      el("button", { onclick: pickCompanion }, "Play again"));
-  } else {
-    const s = v.scene;
-    kids.push(el("p", {}, s.text));
-    if (s.companion_line) kids.push(el("p", { className: "companion" }, `${v.companion.name}: “${s.companion_line}”`));
-    kids.push(...s.choices.map(c => el("button", { onclick: () => choose(c.id) }, c.text)));
-  }
-  app.replaceChildren(...kids);
-}
-pickCompanion().catch(e => app.textContent = `${e.message}. Is the API running? (python -m tqfai serve)`);
-</script>
+      const companion = view.companion;
+      const panel = document.getElementById("companionPanel");
+      panel.replaceChildren(
+        el("div", { className: "companion-head" },
+          el("div", { className: "avatar" }, avatarMap[companion.id] || "✨"),
+          el("div", {}, el("h3", {}, companion.name), el("small", {}, companion.title))
+        ),
+        el("div", { className: "bubble" }, "“" + (view.last?.companion_note || view.scene?.companion_line || companion.greeting) + "”"),
+        el("div", { className: "meters" },
+          meter("Entropy", view.state.entropy, "#ff99dd"),
+          meter("Connection", view.state.connection, "#72e7ff"),
+          meter("Shade", view.state.shade, "#91ffd8")
+        )
+      );
+
+      const sceneArt = document.getElementById("sceneArt");
+      sceneArt.className = "scene-art";
+      const background = view.finished ? "glowing" : (view.scene?.background || "orchard_dusk");
+      if (background.includes("glitch")) sceneArt.classList.add("glitching");
+      if (background.includes("shade")) sceneArt.classList.add("shade");
+      if (background.includes("glowing")) sceneArt.classList.add("glowing");
+
+      const choices = document.getElementById("choices");
+      const reaction = document.getElementById("reaction");
+      if (view.finished) {
+        const ending = view.ending;
+        document.getElementById("sceneTitle").textContent = "Quest complete";
+        document.getElementById("sceneText").textContent = ending.text;
+        reaction.textContent = view.last?.reaction ? `You chose: ${view.last.reaction}` : "";
+        choices.replaceChildren(
+          el("button", { className:"choice", onclick: reset }, el("span", {},"Play another path"), el("span", {},"↻")),
+          el("button", { className:"choice", onclick: () => window.scrollTo({ top:0, behavior:"smooth" }) }, el("span", {},"Reflect on this ending"), el("span", {},"↓"))
+        );
+        const reflection = el("ul", { className:"ending-reflections" },
+          ...ending.reflection_questions.map(question => el("li", {}, question))
+        );
+        panel.append(el("h3", { style:"margin:20px 0 8px;font-size:13px" }, "Things to carry forward"), reflection);
+      } else {
+        document.getElementById("sceneTitle").textContent = view.scene.speaker === "narrator" ? "The Great Orchard" : view.scene.speaker;
+        document.getElementById("sceneText").textContent = view.scene.text;
+        reaction.textContent = view.last?.reaction || "";
+        reaction.className = "reaction";
+        choices.replaceChildren(...view.scene.choices.map(choice =>
+          el("button", { className:"choice", onclick: () => choose(choice.id) },
+            el("span", {}, choice.text),
+            el("span", {}, "→")
+          )
+        ));
+      }
+      updateSteps(view);
+    }
+    function updateSteps(view) {
+      const steps = [...document.querySelectorAll(".step")];
+      const count = view.finished ? 4 : Math.min(3, 1 + (view.last ? 1 : 0));
+      steps.forEach((step, index) => {
+        step.classList.toggle("done", index < count - 1);
+        step.classList.toggle("active", index === count - 1);
+      });
+    }
+    function reset() {
+      sessionId = null;
+      document.getElementById("game").classList.add("hidden");
+      document.getElementById("landing").classList.remove("hidden");
+      document.getElementById("pageTitle").textContent = "Awakening Drift";
+    }
+    async function boot() {
+      try {
+        const health = await call("GET", "/health");
+        document.getElementById("apiStatus").textContent = `${health.reasoner} · network live`;
+        const [companionsResponse, scenariosResponse] = await Promise.all([
+          call("GET", "/companions"),
+          call("GET", "/scenarios")
+        ]);
+        companions = companionsResponse.companions;
+        scenario = scenariosResponse.scenarios[0];
+        document.getElementById("scenarioTitle").textContent = scenario.title;
+        document.getElementById("scenarioSummary").textContent = scenario.summary;
+        document.getElementById("companionGrid").replaceChildren(...companions.map(companionCard));
+        document.getElementById("beginButton").disabled = false;
+        document.getElementById("beginButton").textContent = "Choose a companion";
+        document.getElementById("beginButton").onclick = () => {
+          if (selectedCompanion) start();
+          else {
+            document.querySelector(".companion-option")?.focus();
+            document.getElementById("beginButton").textContent = "Select a companion first";
+          }
+        };
+      } catch (error) {
+        document.getElementById("apiStatus").textContent = "Local network offline";
+        document.getElementById("scenarioSummary").textContent = "Start the TQFAI server, then reconnect to enter the quest.";
+        document.getElementById("beginButton").textContent = "Server unavailable";
+        document.getElementById("beginButton").className = "primary error";
+      }
+    }
+    document.querySelectorAll("[data-nav]").forEach(button => button.addEventListener("click", () => {
+      document.querySelectorAll("[data-nav]").forEach(node => node.classList.remove("active"));
+      button.classList.add("active");
+      if (button.dataset.nav !== "quest" && !sessionId) reset();
+    }));
+    boot();
+  </script>
 </body>
 </html>
