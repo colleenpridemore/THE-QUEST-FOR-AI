@@ -47,6 +47,20 @@ class Api(unittest.TestCase):
         self.assertEqual(v["ending"]["id"], "e_mycelial")
         self.assertEqual(self.call("GET", f"/sessions/{sid}")[1]["finished"], True)
 
+    def test_cors_preflight_allows_api_methods(self):
+        req = urllib.request.Request(
+            self.base + "/health",
+            method="OPTIONS",
+            headers={
+                "Origin": "https://example.app.github.dev",
+                "Access-Control-Request-Method": "GET",
+                "Access-Control-Request-Headers": "content-type",
+            },
+        )
+        with urllib.request.urlopen(req) as response:
+            self.assertEqual(response.status, 204)
+            self.assertEqual(response.headers["Access-Control-Allow-Methods"], "GET, POST, OPTIONS")
+
     def test_errors_are_400_with_message(self):
         code, v = self.call("POST", "/sessions", {"scenario_id": "nope", "companion_id": "Protector"})
         self.assertEqual(code, 400)
