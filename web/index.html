@@ -310,6 +310,7 @@
     async function call(method, path, body) {
       const response = await fetch(API + path, {
         method,
+        credentials: location.hostname.endsWith(".app.github.dev") ? "include" : "same-origin",
         headers: body ? { "Content-Type": "text/plain;charset=UTF-8" } : undefined,
         body: body ? JSON.stringify(body) : undefined
       });
