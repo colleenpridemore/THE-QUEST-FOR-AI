@@ -23,9 +23,14 @@ MAX_SESSIONS = 500
 
 
 class GameService:
-    """Transport-agnostic service; the HTTP handler is a thin wrapper around it."""
+    """Transport-agnostic service.
 
-    def __init__(self, scenario_dir: str | Path = SCENARIO_DIR, reasoner: str = "auto"):
+    The HTTP handler is a thin wrapper around this service.
+    """
+
+    def __init__(
+        self, scenario_dir: str | Path = SCENARIO_DIR, reasoner: str = "auto"
+    ):
         self.companions = CompanionRegistry.load()
         self.scenarios = load_all(scenario_dir)
         self.reasoner = get_reasoner(reasoner)
@@ -34,7 +39,9 @@ class GameService:
     def engine_for(self, scenario_id: str) -> NarrativeEngine:
         if scenario_id not in self.scenarios:
             raise EngineError(f"Unknown scenario '{scenario_id}'.")
-        return NarrativeEngine(self.scenarios[scenario_id], self.companions, self.reasoner)
+        return NarrativeEngine(
+            self.scenarios[scenario_id], self.companions, self.reasoner
+        )
 
     def create(self, scenario_id: str, companion_id: str) -> dict:
         engine = self.engine_for(scenario_id)
@@ -50,7 +57,9 @@ class GameService:
     def get(self, session_id: str) -> tuple[NarrativeEngine, Session]:
         session = self.sessions.get(session_id)
         if not session:
-            raise EngineError("That session has ended or doesn't exist. Start a new one.")
+            raise EngineError(
+                "That session has ended or doesn't exist. Start a new one."
+            )
         return self.engine_for(session.scenario_id), session
 
     def choose(self, session_id: str, choice_id: str) -> dict:
@@ -67,10 +76,16 @@ def make_handler(service: GameService):
             self.send_response(code)
             self.send_header("Content-Type", "application/json; charset=utf-8")
             origin = self.headers.get("Origin")
-            local_origins = {"http://localhost:4173", "http://127.0.0.1:4173"}
+            local_origins = {
+                "http://localhost:4173",
+                "http://127.0.0.1:4173",
+            }
             codespace_name = os.environ.get("CODESPACE_NAME")
             if codespace_name:
-                local_origins.add(f"https://{codespace_name}-4173.app.github.dev")
+                codespace_origin = (
+                    f"https://{codespace_name}-4173.app.github.dev"
+                )
+                local_origins.add(codespace_origin)
             if origin in local_origins:
                 self.send_header("Access-Control-Allow-Origin", origin)
                 self.send_header("Access-Control-Allow-Credentials", "true")
@@ -78,7 +93,9 @@ def make_handler(service: GameService):
             else:
                 self.send_header("Access-Control-Allow-Origin", "*")
             self.send_header("Access-Control-Allow-Headers", "Content-Type")
-            self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+            self.send_header(
+                "Access-Control-Allow-Methods", "GET, POST, OPTIONS"
+            )
             self.send_header("Content-Length", str(len(body)))
             self.end_headers()
             self.wfile.write(body)
@@ -94,15 +111,41 @@ def make_handler(service: GameService):
             parts = [p for p in self.path.split("?")[0].split("/") if p]
             try:
                 if parts == ["health"]:
-                    return self._send(200, {"ok": True, "version": __version__, "reasoner": service.reasoner.name})
+                    return self._send(
+                        200,
+                        {
+                            "ok": True,
+                            "version": __version__,
+                            "reasoner": service.reasoner.name,
+                        },
+                    )
                 if parts == ["companions"]:
-                    return self._send(200, {"companions": [c.to_dict() for c in service.companions.all()],
-                                            "guide": service.companions.guide})
+                    return self._send(
+                        200,
+                        {
+                            "companions": [
+                                c.to_dict() for c in service.companions.all()
+                            ],
+                            "guide": service.companions.guide,
+                        },
+                    )
                 if parts == ["scenarios"]:
-                    return self._send(200, {"scenarios": [
-                        {"id": s.id, "title": s.title, "summary": s.summary, "version": s.version,
-                         "audience": s.audience, "learning_goals": list(s.learning_goals)}
-                        for s in service.scenarios.values()]})
+                    return self._send(
+                        200,
+                        {
+                            "scenarios": [
+                                {
+                                    "id": s.id,
+                                    "title": s.title,
+                                    "summary": s.summary,
+                                    "version": s.version,
+                                    "audience": s.audience,
+                                    "learning_goals": list(s.learning_goals),
+                                }
+                                for s in service.scenarios.values()
+                            ]
+                        },
+                    )
                 if len(parts) == 2 and parts[0] == "sessions":
                     engine, session = service.get(parts[1])
                     return self._send(200, engine.view(session))
@@ -115,9 +158,22 @@ def make_handler(service: GameService):
             try:
                 body = self._body()
                 if parts == ["sessions"]:
-                    return self._send(201, service.create(body.get("scenario_id", ""), body.get("companion_id", "")))
-                if len(parts) == 3 and parts[0] == "sessions" and parts[2] == "choose":
-                    return self._send(200, service.choose(parts[1], body.get("choice_id", "")))
+                    return self._send(
+                        201,
+                        service.create(
+                            body.get("scenario_id", ""),
+                            body.get("companion_id", ""),
+                        ),
+                    )
+                if (
+                    len(parts) == 3
+                    and parts[0] == "sessions"
+                    and parts[2] == "choose"
+                ):
+                    return self._send(
+                        200,
+                        service.choose(parts[1], body.get("choice_id", "")),
+                    )
                 return self._send(404, {"error": "Not found."})
             except json.JSONDecodeError:
                 return self._send(400, {"error": "Body must be JSON."})
@@ -130,10 +186,16 @@ def make_handler(service: GameService):
     return Handler
 
 
-def serve(host: str = "127.0.0.1", port: int = 8787, reasoner: str = "auto") -> None:
+def serve(
+    host: str = "127.0.0.1", port: int = 8787, reasoner: str = "auto"
+) -> None:
     service = GameService(reasoner=reasoner)
     httpd = ThreadingHTTPServer((host, port), make_handler(service))
-    print(f"TQFAI API on http://{host}:{port}  ({len(service.scenarios)} scenario(s), reasoner={service.reasoner.name})")
+    print(
+        f"TQFAI API on http://{host}:{port}  "
+        f"({len(service.scenarios)} scenario(s), "
+        f"reasoner={service.reasoner.name})"
+    )
     try:
         httpd.serve_forever()
     except KeyboardInterrupt:
