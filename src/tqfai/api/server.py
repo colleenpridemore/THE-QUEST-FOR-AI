@@ -117,7 +117,7 @@ def make_handler(service: GameService):
             self.send_header("Access-Control-Allow-Origin", "*")
             self.send_header("Access-Control-Allow-Headers", "Content-Type")
             self.send_header(
-                "Access-Control-Allow-Methods", "GET, POST, OPTIONS"
+                "Access-Control-Allow-Methods", "GET, POST, PUT, PATCH, DELETE, OPTIONS"
             )
             self.send_header("Content-Length", str(len(body)))
             self.end_headers()
@@ -168,12 +168,6 @@ def make_handler(service: GameService):
 
 def serve(host: str = "127.0.0.1", port: int = 8787, reasoner: str = "auto") -> None:
     load_dotenv()
-    service = GameService(reasoner=reasoner)
-    httpd = ThreadingHTTPServer((host, port), make_handler(service))
-    print(f"Game running at http://{host}:{port}  (helper voice: {service.reasoner.name})")
-def serve(
-    host: str = "127.0.0.1", port: int = 8787, reasoner: str = "auto"
-) -> None:
     service = GameService(reasoner=reasoner)
     httpd = ThreadingHTTPServer((host, port), make_handler(service))
     print(
