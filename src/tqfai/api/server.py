@@ -114,11 +114,20 @@ def make_handler(service: GameService):
             body = payload if isinstance(payload, bytes) else json.dumps(payload, ensure_ascii=False).encode()
             self.send_response(code)
             self.send_header("Content-Type", ctype)
-            self.send_header("Access-Control-Allow-Origin", "*")
-            self.send_header("Access-Control-Allow-Headers", "Content-Type")
+            origin = self.headers.get("Origin")
+            allowed_origins = {"http://localhost:4173", "http://127.0.0.1:4173"}
+            codespace_name = os.environ.get("CODESPACE_NAME")
+            if codespace_name:
+                allowed_origins.add(f"https://{codespace_name}-4173.app.github.dev")
             self.send_header(
-                "Access-Control-Allow-Methods", "GET, POST, PUT, PATCH, DELETE, OPTIONS"
+                "Access-Control-Allow-Origin",
+                origin if origin in allowed_origins else "*",
             )
+            self.send_header("Access-Control-Allow-Headers", "Content-Type")
+            self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+            self.send_header("Vary", "Origin")
+            if origin in allowed_origins:
+                self.send_header("Access-Control-Allow-Credentials", "true")
             self.send_header("Content-Length", str(len(body)))
             self.end_headers()
             self.wfile.write(body)
