@@ -1,4 +1,10 @@
-"""Transparent rules-based reasoner. The baseline every fancier reasoner must beat."""
+"""Deterministic, transparent stdlib fallback and benchmark reasoner.
+
+``RulesBaseline`` is used when OpenCog Hyperon is unavailable, when users select
+``--reasoner baseline``, and as a reference in fixed-case evaluation. It keeps
+TQFAI playable in dependency-free terminal and CI environments; it is not the
+project's core symbolic reasoning design.
+"""
 
 from __future__ import annotations
 

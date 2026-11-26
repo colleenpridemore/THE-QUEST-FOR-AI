@@ -13,6 +13,9 @@ Endpoints (see docs/API.md):
     GET  /api/scenarios
     POST /api/start    {"scenario_id": "...", "companion_id": "..."}
     POST /api/choose   {"save": {...}, "choice_id": "..."}
+The service selects OpenCog Hyperon MeTTa automatically when installed and
+otherwise uses the deterministic stdlib fallback. Pass ``reasoner="baseline"``
+to force dependency-free fallback behavior.
 """
 
 from __future__ import annotations
@@ -113,6 +116,9 @@ def make_handler(service: GameService):
             self.send_header("Content-Type", ctype)
             self.send_header("Access-Control-Allow-Origin", "*")
             self.send_header("Access-Control-Allow-Headers", "Content-Type")
+            self.send_header(
+                "Access-Control-Allow-Methods", "GET, POST, OPTIONS"
+            )
             self.send_header("Content-Length", str(len(body)))
             self.end_headers()
             self.wfile.write(body)
@@ -165,6 +171,16 @@ def serve(host: str = "127.0.0.1", port: int = 8787, reasoner: str = "auto") -> 
     service = GameService(reasoner=reasoner)
     httpd = ThreadingHTTPServer((host, port), make_handler(service))
     print(f"Game running at http://{host}:{port}  (helper voice: {service.reasoner.name})")
+def serve(
+    host: str = "127.0.0.1", port: int = 8787, reasoner: str = "auto"
+) -> None:
+    service = GameService(reasoner=reasoner)
+    httpd = ThreadingHTTPServer((host, port), make_handler(service))
+    print(
+        f"TQFAI API on http://{host}:{port}  "
+        f"({len(service.scenarios)} scenario(s), "
+        f"reasoner={service.reasoner.name})"
+    )
     try:
         httpd.serve_forever()
     except KeyboardInterrupt:

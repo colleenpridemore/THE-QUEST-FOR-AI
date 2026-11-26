@@ -1,13 +1,9 @@
-"""Reasoner interface.
+"""Shared interface for TQFAI's symbolic reasoner and deterministic fallback.
 
-The engine asks a Reasoner to *interpret* a choice so the companion can reflect it
-back to the player. Implementations:
-
-* ``RulesBaseline``  - simple, transparent, always available (default)
-* ``MettaReasoner``  - MeTTa / AtomSpace proof of concept (Workstream 4)
-
-ROADMAP decision gate: MeTTa is adopted only if it beats the baseline on the
-fixed evaluation set (tests/eval_cases.json). Both must satisfy this interface.
+The engine asks a Reasoner to interpret a choice so the companion can reflect it
+back to the player. OpenCog Hyperon MeTTa is the core symbolic reasoning layer;
+``RulesBaseline`` is its transparent stdlib fallback and benchmark reference.
+Both implementations satisfy this interface.
 """
 
 from __future__ import annotations
@@ -21,10 +17,10 @@ from ..scenario import Choice, Scene
 
 @dataclass
 class Interpretation:
-    companion_note: str                       # what the companion says back
+    companion_note: str
     perspectives: list[str] = field(default_factory=list)
-    uncertain: bool = False                   # show "I might be wrong" in the UI
-    source: str = "baseline"                  # which reasoner produced it
+    uncertain: bool = False
+    source: str = "baseline"
 
     def to_dict(self) -> dict:
         return {

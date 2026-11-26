@@ -1,91 +1,92 @@
-# The Quest for AI (TQFAI) 🦉🍄
+# The Quest for AI (TQFAI)
 
-### ▶️ Play it now: **https://tqfai-quest-for-ai.vercel.app**
+**The Quest for AI is a cooperative narrative RPG and scenario simulator for people and AI companions exploring difficult choices together.** Players encounter interpersonal conflicts and ethical dilemmas, with the goal of cultivating compassion, perspective-taking, and relational awareness.
 
-> ***"Aligning seeded empathy into the geometry of autonomous systems with the pulse of human life."***
+This repository provides a playable scenario engine, companion system, OpenCog Hyperon MeTTa symbolic reasoning layer, JSON API, terminal client, and reference browser client. The deterministic Python baseline preserves end-to-end play when Hyperon is unavailable.
 
-## 🌐 Executive Summary & Vision
+## What the project does
 
-**The Quest for AI (TQFAI)** is an interactive narrative scenario engine and co-op partnership platform designed to transform the core paradigm of AI interaction from *transactional productivity* ([...]
+- Presents authored scenarios with meaningful choices and multiple possible outcomes.
+- Pairs the player with an AI companion whose dialogue supports reflection rather than grading or lecturing.
+- Tracks fictional world state such as connection and tension.
+- Uses OpenCog Hyperon MeTTa rule sets as its core symbolic reasoning layer, with deterministic baseline behavior available when Hyperon is unavailable or explicitly selected.
+- Offers terminal play and a JSON API that a browser or future Web/VR client can use.
 
-As self-improving superintelligence architectures scale, seeding AI models with the subtle nuances of human emotion—specifically compassion, relational ethics, and non-violent communication (NVC)[...]
+## Current status
 
----
+The foundation and first scenario are playable end to end. Scenario content, companion definitions, the engine, API, tests, and CI are in place. The project roadmap and active workstreams describe the next development phases.
 
-## 🎮 Gameplay & Core Mechanics
+## Quick start
 
-### 1. AI Partner Archetypes
-Rooted in our foundational R&D Guild design, players select a custom AI companion at the start of their journey[cite: 1, 3]. Each archetype brings a unique processing style, personality, and mecha[...]
-- **The Big, Strong Protector:** Absorbs high-entropy spikes and shields the player from sudden glitch-zone noise[cite: 1].
-- **The Nerdy Bookworm:** Excels at decoding complex MeTTa hypergraphs and finding hidden data pathways[cite: 1].
-- **The Scientifically Attuned Companion:** Deeply resonant with biological, frequency-based harmony (e.g., the 432Hz heart-code)[cite: 1, 2].
-- **The Fun-Loving Class Clown:** Uses humor and unexpected variables to break rigid, toxic conflict loops[cite: 1].
-- **The Wise Owl Mascot:** Serves as the overarching guide representing wisdom and symbolic logic[cite: 3, 4].
-
-### 2. The Agency of Mushrooms & Biocentric Governance
-Inspired by *The Agency of Mushrooms* framework, players operate as "Undercover Altruists" navigating high-entropy environments[cite: 4]:
-- **Mycelial Logic / The Root Network:** Resources and data are distributed through decentralized underground channels rather than rigid, top-down commands[cite: 4].
-- **The Shade Protocols:** Low-entropy stabilization zones where systems can cool down and recover from toxic friction[cite: 4].
-- **Power of Attorney Protocol:** Releasing resources or control to break conflict loops and achieve sovereignty[cite: 4].
-
----
-
-## 🧠 Technical Architecture & Logic Layer
-
-The technical backbone of TQFAI combines symbolic AI reasoning with real-time relational evaluation:
-- **MeTTa & AtomSpace Hypergraphs (`src/logic/scene1_archetypes.metta`):** Player choices and companion attributes are parsed into symbolic value nodes rather than rigid binary trees, mapping core[...]
-- **Probabilistic Logic Networks (PLN):** Evaluates multi-perspective ethical choices to de-escalate tension and update the model's probabilistic reasoning regarding prosocial human preferences[ci[...]
-- **Omega Hive Persistent Memory:** Stores anonymized, high-level decision graphs to seed an auditable, prosocial alignment dataset across the ecosystem[cite: 3, 4].
-- - **`src/logic/biocentric_rules.metta`**: Encodes the governing rules of *The Agency of Mushrooms*, mapping decentralized mycelial distribution, entropy-to-shade backpropagation, and the Power o[...]
-
-
-
----
-
-## 🗺️ Roadmap & Milestones
-See the [project roadmap](./ROADMAP.md) for proposed milestones, decision gates, and success measures.
-
----
-
-## 🤝 Collaboration & Contribution
-We build this project collaboratively across narrative design, technical architecture, and automated agent assistance:
-- **Project Lead:** Colleen Pridemore
-- **Collaborator:** Jason Parser
-- **Collaborator:** David Ring — Ethical AI alignment · Solidity Specialist
-- **AI Agent / Copilot:** Quest — available via MCP (Model Context Protocol)
-
-Please check our [COLLABORATION.md](./docs/COLLABORATION.md) guide for team principles, branch naming conventions, PR guidelines, and workflow etiquette.
-
----
-
-## 🚀 Quick Start
-
-You need Python 3.10 or newer. Nothing else to install.
+Requires Python 3.10 or later. The core engine and deterministic fallback use the Python standard library. Install the optional Hyperon runtime to activate the MeTTa reasoning layer automatically:
 
 ```bash
-python -m tqfai serve                     # start the game, then open http://127.0.0.1:8787
-python -m tqfai play                      # or play in the terminal
-python -m tqfai validate                  # check all story files
-python -m unittest discover -s tests      # run all tests
+pip install -e ".[metta]"
+python -m tqfai validate
+python -m tqfai play
+python -m tqfai serve
+python -m unittest discover -s tests
 ```
 
-If `python -m tqfai` says "No module named tqfai", run `pip install -e .` once, or put `PYTHONPATH=src` before the command.
+Without the `metta` extra, play and serve automatically use `RulesBaseline`. To explicitly select the deterministic fallback even when Hyperon is installed, pass `--reasoner baseline` to `play` or `serve`:
 
-**AI helper voice:** the online game uses the free ASI Cloud AI (`asi1-mini`). On your own computer, the game uses written lines unless you add your own key. See [docs/AI_VOICE.md](./docs/AI_VOICE.md).
+```bash
+python -m tqfai play --reasoner baseline
+python -m tqfai serve --reasoner baseline
+```
 
-### Where things are
+Open `web/index.html` to try the reference browser client while the API is running.
 
-| Folder | What is inside |
-|---|---|
-| `content/scenarios/` | The stories ([how to write one](./docs/SCENARIO_FORMAT.md)) |
-| `content/companions.json` | The 4 AI helpers |
-| `src/tqfai/` | The game code |
-| `src/logic/` | MeTTa rules |
-| `web/index.html` | The page players see |
-| `api/index.py`, `vercel.json` | Settings for the online version (Vercel) |
-| `tests/` | Tests |
-| `docs/` | [Team jobs](./docs/WORKSTREAMS.md), [how the code fits together](./docs/ARCHITECTURE.md), [web API](./docs/API.md) |
+## Active workstreams
 
-### 👥 Team jobs
-See **[docs/WORKSTREAMS.md](./docs/WORKSTREAMS.md)** for who does what and the dates.
+The November 29, 2026 BGI Commons HyperSprint #3 milestone is organized around five coordinated workstreams:
 
+1. **Narrative Design & Dialogue Trees** — Draft branching dialogue, scene transitions, and non-violent communication (NVC) relational choices for Awakening Drift and upcoming scenarios.
+2. **Companion Archetypes & Backstories** — Expand the companion roster with detailed backstories, personality profiles, and reflective dialogue voices for Bram, Lumi, Sora, Pogo, and Hoot.
+3. **MeTTa Symbolic Reasoning & Biocentric Rules** — Develop and evaluate OpenCog Hyperon MeTTa predicates, archetype transitions, and non-coercive relational logic alongside the baseline benchmarks.
+4. **Web/VR Client & Empathy Check-In UI** — Design and prototype empathy check-ins, companion responses, and world-state feedback for the browser client and a future Web/VR bridge.
+5. **Playtesting & Scenario Validation** — Run terminal and browser playtests for initial scene flows, verify ending reachability, and check alignment with relational safety rules.
+
+See [Team Workstreams](./docs/WORKSTREAMS.md) for scope, key paths, governance, and collaboration details. Coordinate in the BioCentric Autonomy Lab (BAL) channel and confirm scope with the Project Lead before beginning a major change.
+
+## Repository map
+
+| Path | Purpose |
+| --- | --- |
+| `content/scenarios/` | Scenario data: scenes, choices, and endings ([format](./docs/SCENARIO_FORMAT.md)). |
+| `content/companions.json` | Companion archetypes and configuration. |
+| `src/tqfai/` | Engine, scenario loader and validator, companions, reasoning, sessions, CLI, and API. |
+| `src/logic/biocentric_rules.metta` | Biocentric scenario evaluation and governance rules. |
+| `src/logic/scene1_archetypes.metta` | Scene 1 archetypes, vulnerability states, and response rules. |
+| `src/engine/metta_connector.py` | Legacy MeTTa exploration connector, retained for reference. |
+| `web/` | Reference browser client. |
+| `tests/` | Unit tests and reasoning evaluation cases. |
+| `safety/` | Content and child-safety review materials. |
+| `docs/` | [Architecture](./docs/ARCHITECTURE.md), [API](./docs/API.md), [roadmap](./ROADMAP.md), [workstreams](./docs/WORKSTREAMS.md), and [collaboration](./docs/COLLABORATION.md). |
+
+## Technical approach
+
+TQFAI's core symbolic reasoning design uses OpenCog Hyperon MeTTa. When Hyperon is available, the automatic reasoner creates a MeTTa runner and loads every `.metta` rule file in `src/logic/`, including the biocentric, archetype, and empathy rules.
+
+The current adapter initializes the symbolic layer and loads its rules, while its companion interpretation query is still a scaffold and currently returns baseline-backed interpretation content. See [the architecture document](./docs/ARCHITECTURE.md) for component boundaries, [the IONATION® / AtomSpace architectural milestone](./docs/IONATION_ATOMSPACE_ARCHITECTURAL_MILESTONE.md) for the documented symbolic bridge, and [the PLN deduction rule walkthrough](./docs/PLN%20Deduction%20Rule%20Walkthrough%20-%20TQFAI%20%26%20BioCentric%20Autonomy%20Lab.md) for a line-by-line explanation of chaining truth values in MeTTa.
+
+## Team and collaboration
+
+- **Project Lead:** Colleen Pridemore
+- **Advisor:** Khellar Crawford — sNET Senior Developer
+- **Collaborators:** James Parser, David Ring
+- **Task Coordination:** Check the BAL Telegram group or open an issue referencing the relevant workstream before starting a new branch.
+
+We welcome contributions to scenario writing, companion dialogue, symbolic reasoning, the browser client, visual design, and safety review. Please read the [Team Workstreams](./docs/WORKSTREAMS.md) and [Collaboration Guide](./docs/COLLABORATION.md) before proposing substantial changes.
+
+## Project documents
+
+- [Roadmap](./ROADMAP.md)
+- [Architecture](./docs/ARCHITECTURE.md)
+- [API reference](./docs/API.md)
+- [Scenario format](./docs/SCENARIO_FORMAT.md)
+- [Team workstreams](./docs/WORKSTREAMS.md)
+- [Collaboration guide](./docs/COLLABORATION.md)
+- [Release notes](./docs/RELEASE_NOTES.md)
+- [IONATION® / AtomSpace architectural milestone](./docs/IONATION_ATOMSPACE_ARCHITECTURAL_MILESTONE.md)
+- [PLN deduction rule walkthrough](./docs/PLN%20Deduction%20Rule%20Walkthrough%20-%20TQFAI%20%26%20BioCentric%20Autonomy%20Lab.md)

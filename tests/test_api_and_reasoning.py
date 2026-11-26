@@ -1,4 +1,5 @@
 import json
+import os
 import sys
 import threading
 import unittest
@@ -62,6 +63,37 @@ class Api(unittest.TestCase):
         code, body = self.call("GET", "/")
         self.assertEqual(code, 200)
         self.assertIn(b"The Quest for AI", body)
+
+    def test_cors_preflight_allows_api_methods(self):
+        req = urllib.request.Request(
+            self.base + "/health",
+            method="OPTIONS",
+            headers={
+                "Origin": f"https://{os.environ['CODESPACE_NAME']}-4173.app.github.dev"
+                if "CODESPACE_NAME" in os.environ
+                else "http://127.0.0.1:4173",
+                "Access-Control-Request-Method": "GET",
+                "Access-Control-Request-Headers": "content-type",
+            },
+        )
+        with urllib.request.urlopen(req) as response:
+            self.assertEqual(response.status, 204)
+            self.assertEqual(response.headers["Access-Control-Allow-Methods"], "GET, POST, OPTIONS")
+            self.assertEqual(response.headers["Access-Control-Allow-Credentials"], "true")
+            self.assertEqual(
+                response.headers["Access-Control-Allow-Origin"],
+                req.get_header("Origin"),
+            )
+
+    def test_cors_does_not_allow_credentials_for_other_origins(self):
+        req = urllib.request.Request(
+            self.base + "/health",
+            method="OPTIONS",
+            headers={"Origin": "https://example.app.github.dev"},
+        )
+        with urllib.request.urlopen(req) as response:
+            self.assertEqual(response.headers["Access-Control-Allow-Origin"], "*")
+            self.assertIsNone(response.headers.get("Access-Control-Allow-Credentials"))
 
     def test_errors_are_400_with_message(self):
         self.assertEqual(self.call("POST", "/api/start", {"scenario_id": "nope", "companion_id": "Protector"})[0], 400)
