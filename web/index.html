@@ -432,7 +432,7 @@
     async function boot() {
       try {
         const health = await call("GET", "/health");
-        document.getElementById("apiStatus").textContent = `${health.reasoner} · network live`;
+        document.getElementById("apiStatus").textContent = `${health.reasoner || health.voice || "baseline"} · network live`;
         const [companionsResponse, scenariosResponse] = await Promise.all([
           call("GET", "/companions"),
           call("GET", "/scenarios")
