@@ -25,8 +25,8 @@
     {
       "id": "ScientificallyAttuned",
       "name": "Sora",
-      "title": "The Scientifically Attuned Companion",
-      "style": "empathetic, balanced, tuned to the rhythm of the network",
+      "title": "The Listener",
+      "style": "kind, calm, notices how people feel",
       "mechanic": "Harmonises corrupted nodes back to the 432Hz heart-code and helps the orchard heal.",
       "weights": {"empathy": 0.9, "ethics": 0.7, "boundary_respect": 0.9},
       "greeting": "Can you feel the network humming? Let's listen to it together before we move.",

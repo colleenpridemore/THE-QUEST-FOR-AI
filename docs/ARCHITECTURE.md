@@ -1,4 +1,4 @@
-# Architecture
+# How the Code Fits Together
 
 TQFAI is designed as a BioCentric Autonomy Lab / SingularityNET ecosystem build. OpenCog Hyperon MeTTa is the core symbolic reasoning layer; the deterministic Python reasoner provides a transparent stdlib fallback and benchmark reference.
 

@@ -1,7 +1,9 @@
 {
-  "outputDirectory": "web",
-  "routes": [
-    { "handle": "filesystem" },
-    { "src": "/(.*)", "dest": "/index.html" }
-  ]
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/index.py": {
+      "includeFiles": "{src/tqfai/**,content/**,src/logic/**,web/**}",
+      "maxDuration": 15
+    }
+  }
 }

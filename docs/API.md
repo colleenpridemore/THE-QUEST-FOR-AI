@@ -1,43 +1,47 @@
-# Client API (v0.1)
+# Web API
 
-Run: `python -m tqfai serve --port 8787` → `http://127.0.0.1:8787`. JSON in, JSON out, CORS open for local dev.
+The website and the API share one address:
+- **Online:** the Vercel link
+- **Local:** `python -m tqfai serve`, then open http://127.0.0.1:8787
 
-| Method | Path | Body | Returns |
+The server stores nothing. The browser keeps the game **save** and sends it back with every move.
+
+| Method | Address | Send | Get back |
 |---|---|---|---|
-| GET | `/health` | – | `{ok, version, reasoner}` |
-| GET | `/companions` | – | `{companions: [...], guide}` |
-| GET | `/scenarios` | – | `{scenarios: [{id, title, summary, version, audience, learning_goals}]}` |
-| POST | `/sessions` | `{scenario_id, companion_id}` | **View** (201) |
-| GET | `/sessions/{id}` | – | **View** |
-| POST | `/sessions/{id}/choose` | `{choice_id}` | **View** + `last` |
+| GET | `/api/health` | – | `{ok, version, voice}` |
+| GET | `/api/companions` | – | the 4 helpers and the Owl guide |
+| GET | `/api/scenarios` | – | the list of stories |
+| POST | `/api/start` | `{scenario_id, companion_id}` | **View** + `save` |
+| POST | `/api/choose` | `{save, choice_id}` | **View** + `save` + `last` |
 
-Errors: HTTP 400/404 with `{"error": "friendly message"}` — safe to show to the player.
+If something goes wrong, you get HTTP 400 with `{"error": "a friendly message"}`. It is safe to show this to the player.
 
-## View
+## View (what the page shows)
 ```json
 {
-  "session_id": "8f1c...",
-  "scenario": {"id": "s01_the_lagging_teammate", "title": "The Lagging Teammate", "version": "0.1.0"},
-  "companion": {"id": "Bookworm", "name": "Lumi", "title": "...", "style": "...", "mechanic": "...", "greeting": "...", "weights": {}},
-  "state": {"entropy": 1, "connection": 0, "shade": 0},
-  "finished": false,
+  "scenario":  {"id": "s01_the_lagging_teammate", "title": "The Lagging Teammate", "version": "0.1.0"},
+  "companion": {"id": "Bookworm", "name": "Lumi", "title": "The Nerdy Bookworm"},
+  "state":     {"entropy": 1, "connection": 0, "shade": 0},
+  "finished":  false,
   "scene": {
     "id": "intro", "speaker": "narrator", "background": "orchard_dusk",
-    "text": "...", "companion_line": "...",
-    "choices": [{"id": "c_ask_pip", "text": "..."}]
+    "text": "What is happening...",
+    "companion_line": "What the helper says about the scene",
+    "choices": [{"id": "c_ask_sam", "text": "Send Sam a private message"}]
   },
   "last": {
-    "choice_id": "c_ask_pip", "reaction": "...",
-    "companion_note": "...", "perspectives": ["curiosity", "empathy"],
-    "uncertain": false, "source": "baseline"
-  }
+    "choice_id": "c_ask_sam",
+    "reaction": "What the other characters did",
+    "companion_note": "What the helper said about your choice",
+    "source": "asi1-mini"
+  },
+  "save": {"...": "send this back unchanged with the next move"}
 }
 ```
-When `finished` is `true`, `scene` is replaced by:
-```json
-"ending": {"id": "e_mycelial", "title": "...", "text": "...", "tone": "warm",
-           "reflection_questions": ["..."], "perspectives_used": {"empathy": 2}, "path": ["c_ask_pip", "..."]}
-```
 
-**Client suggestions:** map `state.entropy` → glitch/noise intensity, `state.connection` → root glow,
-`background` → environment, and show `last.uncertain` as "I might be wrong" on the companion bubble.
+When `finished` is `true`, there is an `ending` with `title`, `text` and `reflection_questions` in place of `scene`.
+
+**What the numbers mean:**
+- `entropy` (0–10): how tense the team is. It could make the screen glitch.
+- `connection` (0–10): how close the team is. It could make the roots glow.
+- `shade`: how often the player took a break.

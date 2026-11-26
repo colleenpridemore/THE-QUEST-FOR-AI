@@ -46,6 +46,9 @@ def cmd_validate(_args) -> int:
 
 
 def cmd_play(args) -> int:
+    from .api.server import load_dotenv
+
+    load_dotenv()
     companions = CompanionRegistry.load()
     scenarios = load_all(SCENARIO_DIR)
     sc = scenarios.get(args.scenario) or next(iter(scenarios.values()))
