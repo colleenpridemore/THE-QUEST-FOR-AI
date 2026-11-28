@@ -64,6 +64,17 @@ See [Team Workstreams](./docs/WORKSTREAMS.md) for scope, key paths, governance, 
 | `safety/` | Content and child-safety review materials. |
 | `docs/` | [Architecture](./docs/ARCHITECTURE.md), [API](./docs/API.md), [roadmap](./ROADMAP.md), [workstreams](./docs/WORKSTREAMS.md), and [collaboration](./docs/COLLABORATION.md). |
 
+## Architectural Context & Companion Repositories
+
+**The Quest for AI (TQFAI)** serves as the application-layer relational intelligence engine and MeTTa/PLN reference implementation within the **Bio-Cybernetic Autonomy (BAL)** ecosystem. To keep this repository modular, deterministic, and independently testable, its domain ontology and overarching governance specifications are maintained in dedicated companion artifacts:
+
+* **Domain Ontology & Semantic Anchors (`BAL-Lexicon`):**  
+  The relational tenets, biocentric definitions, and semantic weights used to seed multi-agent staging runs (including the **XEON** and **Argon** validation tests on OmegaHive) are maintained in [colleenpridemore/BAL-Lexicon](https://github.com/colleenpridemore/BAL-Lexicon). Separating the lexicon from the reasoning engine ensures that agent behavioral prompts remain auditable and reusable across runtimes.
+* **Boundary & Refusal Governance (`Threshold Guardian Protocol — TGP v1.3`):**  
+  TQFAI’s application-level boundary checks—specifically non-extractive refusal logic (*The Sovereignty Clause*) and time-bounded observation prior to committing relational state changes (*Pre-Threshold Phase-Locking*)—are informed by the **Threshold Guardian Protocol (TGP v1.3)**. TGP is maintained externally as an active, living governance specification and is intentionally decoupled from this repository's frozen HyperSprint #3 reference build.
+* **Multi-Agent Runtime Validation (`OmegaHive`):**  
+  This repository packages the local symbolic reasoning stack (`MettaReasoner`, `RulesBaseline`, and NVC/empathy inference rules) alongside empirical staging validation artifacts demonstrating how these tenets behave under constrained multi-agent orchestration.
+
 ## Technical approach
 
 TQFAI's core symbolic reasoning design uses OpenCog Hyperon MeTTa. When Hyperon is available, the automatic reasoner creates a MeTTa runner and loads every `.metta` rule file in `src/logic/`, including the biocentric, archetype, and empathy rules.
