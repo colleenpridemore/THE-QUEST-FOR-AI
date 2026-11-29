@@ -62,25 +62,15 @@ See [Team Workstreams](./docs/WORKSTREAMS.md) for scope, key paths, governance, 
 | `web/` | Reference browser client. |
 | `tests/` | Unit tests and reasoning evaluation cases. |
 | `safety/` | Content and child-safety review materials. |
-| `docs/` | [Architecture](./docs/ARCHITECTURE.md), [API](./docs/API.md), [roadmap](./ROADMAP.md), [workstreams](./docs/WORKSTREAMS.md), and [collaboration](./docs/COLLABORATION.md). |
+| `docs/` | [Architecture](./docs/ARCHITECTURE.md), [API](./docs/API.md), [roadmap](./ROADMAP.md), [workstreams](./docs/WORKSTREAMS.md), [collaboration](./docs/COLLABORATION.md), and [staging validation](./docs/STAGING_VALIDATION.md). |
 
 ## Architectural Context & Companion Repositories
 
-**The Quest for AI (TQFAI)** serves as the application-layer relational intelligence engine and MeTTa/PLN reference implementation within the **Bio-Cybernetic Autonomy (BAL)** ecosystem. To keep this repository focused on playable systems and active validation, the supporting tenets, governance boundaries, and staging evidence live in companion repositories and reference documents:
+**The Quest for AI (TQFAI)** serves as the application-layer relational intelligence engine and OpenCog Hyperon MeTTa/PLN reference implementation within the **Bio-Cybernetic Autonomy (BAL)** ecosystem. To keep this repository focused on playable systems (*Squad Night in Sporelands* / `s01_the_lagging_teammate`) and active validation, supporting tenets, formal MeTTa proofs, and staging evidence live in companion repositories and reference documents:
 
-* **Domain Ontology & Semantic Anchors (`BAL-Lexicon`):**  
-  The relational tenets, biocentric definitions, and semantic weights used to seed multi-agent staging runs (including the **XEON** and **Argon** validation tests on OmegaHive) are maintained in [colleenpridemore/BAL-Lexicon](https://github.com/colleenpridemore/BAL-Lexicon).
-* **Boundary & Refusal Governance (`Threshold Guardian Protocol — TGP v1.3`):**  
-  TQFAI’s application-level boundary checks—specifically non-extractive refusal logic (*The Sovereignty Clause*) and time-bounded observation prior to committing relational state changes (*Pre-Threshold Protocol*)—are implemented in the engine and documented for design review.
-* **Multi-Agent Runtime Validation (`OmegaHive`):**  
-  This repository packages the local symbolic reasoning stack (`MettaReasoner`, `RulesBaseline`, and NVC/empathy inference rules) alongside empirical staging validation artifacts demonstrating how the local and companion-stack governance layers operate together.
-
-## Companion Relational Ontology & Staging Validation
-
-*The Quest for AI* pairs its cooperative narrative RPG engine and Scene 1 (*Squad Night in Sporelands* / `s01_the_lagging_teammate`) with a modular, formally verified relational ontology and empirical multi-agent validation suite:
-
-* **Canonical Ontology & MeTTa Logic ([`colleenpridemore/BAL-Lexicon`](https://github.com/colleenpridemore/BAL-Lexicon)):** Defines the core Bio-Cybernetic Autonomy (BAL) vocabulary, symbolic notation (`((◯◌◯)[↻])` / `((RI=RelationalIntelligence)[RSI=RecursiveSelfImprovement])`), and executable OpenCog Hyperon MeTTa rules (`src/logic/harmonic_resonance.metta`) encoding the **Theorem of Harmonic Resonance (HRT)**—verified via automated `pytest` assertions (`tests/test_harmonic_resonance.py`).
-* **OmegaHive Staging Validation (`docs/STAGING_VALIDATION.md`):** Documents the November 26–29, 2026 controlled two-mind smoke test on OmegaHive Staging (`XEON` as Conductor/Explorer paired with `Argon` as Steward/Critic), demonstrating how decoupled `LEXICON_CORE` tenets anchor multi-agent reasoning, security boundary audits, and token discipline within ephemeral staging constraints.
+- **Canonical Ontology & Formal MeTTa Logic ([`colleenpridemore/BAL-Lexicon`](https://github.com/colleenpridemore/BAL-Lexicon)):** Defines the core BAL vocabulary, symbolic notation (`((◯◌◯)[↻])` / `((RI=RelationalIntelligence)[RSI=RecursiveSelfImprovement])`), and executable Hyperon MeTTa rules (`src/logic/harmonic_resonance.metta`) encoding the **Theorem of Harmonic Resonance (HRT)**—verified via automated `pytest` assertions (`tests/test_harmonic_resonance.py`) and used to seed multi-agent staging runs.
+- **Boundary & Refusal Governance (`Threshold Guardian Protocol — TGP v1.3`):** TQFAI’s application-level boundary checks—specifically non-extractive refusal logic (*The Sovereignty Clause*) and time-bounded observation prior to committing relational state changes (*Pre-Threshold Protocol*)—are implemented in the engine and documented for design review.
+- **OmegaHive Multi-Agent Staging Validation ([`docs/STAGING_VALIDATION.md`](./docs/STAGING_VALIDATION.md)):** Documents the November 26–29, 2026 controlled two-mind smoke test on OmegaHive Staging (**XEON** as Conductor/Explorer paired with **Argon** as Steward/Critic), demonstrating how decoupled `LEXICON_CORE` tenets anchor multi-agent reasoning, security boundary audits, and token discipline within ephemeral staging constraints.
 
 ## Technical approach
 
@@ -106,5 +96,5 @@ We welcome contributions to scenario writing, companion dialogue, symbolic reaso
 - [Team workstreams](./docs/WORKSTREAMS.md)
 - [Collaboration guide](./docs/COLLABORATION.md)
 - [Release notes](./docs/RELEASE_NOTES.md)
+- [OmegaHive Staging Validation Report](./docs/STAGING_VALIDATION.md)
 - [IONATION® / AtomSpace architectural milestone](./docs/IONATION_ATOMSPACE_ARCHITECTURAL_MILESTONE.md)
-- [PLN deduction rule walkthrough](./docs/PLN%20Deduction%20Rule%20Walkthrough%20-%20TQFAI%20%26%20BioCentric%20Autonomy%20Lab.md)
