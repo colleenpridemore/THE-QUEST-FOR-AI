@@ -83,9 +83,11 @@ The current adapter initializes the symbolic layer and loads its rules, while it
 - **Project Lead:** Colleen Pridemore
 - **Advisor:** Khellar Crawford — sNET Senior Developer
 - **Collaborators:** James Parser, David Ring
+- **Legacy Systems Guardian** Kali Jo Fricke Drane Brown
+
 - **Task Coordination:** Check the BAL Telegram group or open an issue referencing the relevant workstream before starting a new branch.
 
-We welcome contributions to scenario writing, companion dialogue, symbolic reasoning, the browser client, visual design, and safety review. Please read the [Team Workstreams](./docs/WORKSTREAMS.md) and [Collaboration Guide](./docs/COLLABORATION.md) before proposing changes.
+We welcome contributions to scenario writing, companion dialogue, symbolic- reasoning, the browser client, visual design, and safety review. Please read the [Team Workstreams](./docs/WORKSTREAMS.md) and [Collaboration Guide](./docs/COLLABORATION.md) before proposing changes.
 
 ## Project documents
 
