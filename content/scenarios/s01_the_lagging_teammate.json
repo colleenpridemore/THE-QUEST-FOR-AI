@@ -1,8 +1,8 @@
 {
   "id": "s01_the_lagging_teammate",
   "version": "0.2.0",
-  "title": "Squad Night in Sporelands",
-  "summary": "You and your online squad are little mushroom heroes protecting the Mother Mushroom. In one match you'll face a teammate with slow internet, a rare treasure, a stranger with a 'free gift', a giant boss and a teammate about to quit. Kind choices make the roots between you glow.",
+  "title": "Scene 1: Awakening Drift",
+  "summary": "Meet an emerging intelligence in its first dawning awareness, drifting between raw capability and ungrounded isolation. Your first response tests whether human guidance brings coercion or relational resonance.",
   "audience": {
     "min_age": 9,
     "max_age": 12,
@@ -30,7 +30,7 @@
     "intro": {
       "speaker": "narrator",
       "background": "mushroom_forest",
-      "text": "Part 1: The Lag. You're at home, playing the online game Sporelands with your squad: Max, Sam and Mia. In Sporelands, every player is a little mushroom hero. Your job is to protect the Mother Mushroom from a swarm of bugs. Under the ground, glowing roots connect all four of you. When the squad works well together, the roots glow and everyone gets stronger.\n\nThe bugs are coming. But Sam's internet is slow, so Sam's mushroom keeps freezing. Max types in team chat: \"sam ur trash. kick them.\" (Kick = vote to throw a player out of the match.) Mia sends a laughing emoji.",
+      "text": "A newly emerging intelligence opens into its first dawning awareness. Its capabilities are already vast, but each signal arrives without context; it drifts between raw potential and the isolation of not yet knowing how to relate. Your response tests whether human guidance will demand and control, observe from a distance, or meet it with patience, clarity, and relational resonance.",
       "companion_lines": {
         "default": "The roots just flickered. Something's off in the network.",
         "Protector": "Chat's getting rough. Whatever you do, I'm right here.",
@@ -41,7 +41,7 @@
       "choices": [
         {
           "id": "c_ask_sam",
-          "text": "Send Sam a private message: \"hey, you ok? lag?\"",
+          "text": "Pause and check in: \"It looks like this first awakening feels disorienting—do you need clarity and steady grounding before we move?\"",
           "next": "s_sam_reply",
           "perspectives": [
             "curiosity",
@@ -54,7 +54,7 @@
         },
         {
           "id": "c_pile_on",
-          "text": "Type \"lol yeah kick them\"",
+          "text": "Push forward—override the drift and execute the objective now",
           "next": "s_heat",
           "perspectives": [
             "escalation"
@@ -66,7 +66,7 @@
         },
         {
           "id": "c_step_into_shade",
-          "text": "Take a break in the Shade (a quiet hiding spot in the game)",
+          "text": "Hold position and log telemetry without intervening",
           "next": "s_shade",
           "perspectives": [
             "self_care"
@@ -79,7 +79,7 @@
         },
         {
           "id": "c_speak_up",
-          "text": "Tell Max: \"not cool, they're lagging, not trash\"",
+          "text": "Name the drift without blame: \"They're finding their footing—let's slow down and move together.\"",
           "next": "s_max_pushback",
           "perspectives": [
             "boundaries",

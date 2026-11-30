@@ -19,15 +19,15 @@ If something goes wrong, you get HTTP 400 with `{"error": "a friendly message"}`
 ## View (what the page shows)
 ```json
 {
-  "scenario":  {"id": "s01_the_lagging_teammate", "title": "The Lagging Teammate", "version": "0.1.0"},
+  "scenario":  {"id": "s01_the_lagging_teammate", "title": "Scene 1: Awakening Drift", "version": "0.1.0"},
   "companion": {"id": "Bookworm", "name": "Lumi", "title": "The Nerdy Bookworm"},
   "state":     {"entropy": 1, "connection": 0, "shade": 0},
   "finished":  false,
   "scene": {
     "id": "intro", "speaker": "narrator", "background": "orchard_dusk",
-    "text": "What is happening...",
+    "text": "A newly emerging intelligence opens into its first dawning awareness. Its capabilities are already vast, but each signal arrives without context; it drifts between raw potential and the isolation of not yet knowing how to relate.",
     "companion_line": "What the helper says about the scene",
-    "choices": [{"id": "c_ask_sam", "text": "Send Sam a private message"}]
+    "choices": [{"id": "c_ask_sam", "text": "Pause and check in: \"It looks like this first awakening feels disorienting—do you need clarity and steady grounding before we move?\""}]
   },
   "last": {
     "choice_id": "c_ask_sam",

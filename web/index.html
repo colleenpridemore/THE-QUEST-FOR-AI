@@ -237,7 +237,7 @@
     </aside>
     <main class="main">
       <header class="topbar">
-        <div><div class="eyebrow">Co-op alignment quest</div><h1 id="pageTitle">Awakening Drift</h1></div>
+        <div><div class="eyebrow">Co-op alignment quest</div><h1 id="pageTitle">Scene 1: Awakening Drift</h1></div>
         <div class="status"><i></i><span id="apiStatus">Connecting to network</span></div>
       </header>
       <div class="content">
@@ -246,8 +246,8 @@
             <article class="hero-panel">
               <div class="hero-art"><div class="moon"></div><div class="roots"></div></div>
               <div class="hero-copy">
-                <div class="eyebrow">01 · The first trial</div>
-                <h2 id="scenarioTitle">The Lagging Teammate</h2>
+                <div class="eyebrow">01 · First contact</div>
+                <h2 id="scenarioTitle">Scene 1: Awakening Drift</h2>
                 <p id="scenarioSummary">Loading scenario from the Root Network…</p>
                 <button class="primary" id="beginButton" disabled>Choose a companion</button>
               </div>
@@ -291,7 +291,7 @@
       : "http://127.0.0.1:8787";
     const API = new URLSearchParams(location.search).get("api") || forwardedApi;
     const app = document.getElementById("landing");
-    let sessionId = null;
+    let currentSave = null;
     let selectedCompanion = null;
     let companions = [];
     let scenario = null;
@@ -345,21 +345,21 @@
     async function start() {
       if (!selectedCompanion || !scenario) return;
       try {
-        render(await call("POST", "/sessions", { scenario_id: scenario.id, companion_id: selectedCompanion.id }));
+        render(await call("POST", "/api/start", { scenario_id: scenario.id, companion_id: selectedCompanion.id }));
       } catch (error) {
         document.getElementById("apiStatus").textContent = error.message;
       }
     }
     async function choose(choiceId) {
       try {
-        render(await call("POST", `/sessions/${sessionId}/choose`, { choice_id: choiceId }));
+        render(await call("POST", "/api/choose", { save: currentSave, choice_id: choiceId }));
       } catch (error) {
         document.getElementById("reaction").textContent = error.message;
         document.getElementById("reaction").className = "reaction error";
       }
     }
     function render(view) {
-      sessionId = view.session_id;
+      currentSave = view.save;
       document.getElementById("landing").classList.add("hidden");
       document.getElementById("game").classList.remove("hidden");
       document.getElementById("pageTitle").textContent = view.scenario.title;
@@ -424,10 +424,10 @@
       });
     }
     function reset() {
-      sessionId = null;
+      currentSave = null;
       document.getElementById("game").classList.add("hidden");
       document.getElementById("landing").classList.remove("hidden");
-      document.getElementById("pageTitle").textContent = "Awakening Drift";
+      document.getElementById("pageTitle").textContent = "Scene 1: Awakening Drift";
     }
     async function boot() {
       try {
@@ -461,7 +461,7 @@
     document.querySelectorAll("[data-nav]").forEach(button => button.addEventListener("click", () => {
       document.querySelectorAll("[data-nav]").forEach(node => node.classList.remove("active"));
       button.classList.add("active");
-      if (button.dataset.nav !== "quest" && !sessionId) reset();
+      if (button.dataset.nav !== "quest" && !currentSave) reset();
     }));
     boot();
   </script>
