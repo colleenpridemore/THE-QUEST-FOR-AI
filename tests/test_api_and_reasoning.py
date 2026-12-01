@@ -5,8 +5,11 @@ import threading
 import unittest
 import urllib.error
 import urllib.request
+from contextlib import redirect_stderr
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from io import StringIO
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
@@ -15,7 +18,8 @@ from tqfai import SCENARIO_DIR  # noqa: E402
 from tqfai.api import GameService, make_handler  # noqa: E402
 from tqfai.cli import main as cli_main  # noqa: E402
 from tqfai.companions import CompanionRegistry  # noqa: E402
-from tqfai.reasoning import LLMReasoner, RulesBaseline  # noqa: E402
+from tqfai.reasoning import LLMReasoner, RulesBaseline, get_reasoner  # noqa: E402
+from tqfai.reasoning import metta_adapter  # noqa: E402
 from tqfai.scenario import load_all  # noqa: E402
 
 SC = load_all(SCENARIO_DIR)["s01_the_lagging_teammate"]
@@ -167,6 +171,21 @@ class AIVoice(unittest.TestCase):
 
 
 class CliAndReasoning(unittest.TestCase):
+    def test_metta_initialization_failure_falls_back_and_logs(self):
+        class BrokenMetta:
+            def __init__(self):
+                raise RuntimeError("simulated Vercel Hyperon failure")
+
+        stderr = StringIO()
+        with patch.object(metta_adapter, "HYPERON_AVAILABLE", True), \
+             patch.object(metta_adapter, "MeTTa", BrokenMetta), \
+             redirect_stderr(stderr):
+            reasoner = get_reasoner("metta")
+
+        self.assertIsInstance(reasoner, RulesBaseline)
+        self.assertIn("Traceback (most recent call last)", stderr.getvalue())
+        self.assertIn("simulated Vercel Hyperon failure", stderr.getvalue())
+
     def test_validate_command_passes(self):
         self.assertEqual(cli_main(["validate"]), 0)
 

@@ -17,4 +17,4 @@ __version__ = "0.1.0"
 REPO_ROOT = Path(__file__).resolve().parents[2]
 CONTENT_DIR = REPO_ROOT / "content"
 SCENARIO_DIR = CONTENT_DIR / "scenarios"
-LOGIC_DIR = REPO_ROOT / "src" / "logic"
+LOGIC_DIR = Path(__file__).resolve().parents[1] / "logic"

@@ -9,6 +9,8 @@ being implemented; at present, user-facing interpretation content is baseline-ba
 
 from __future__ import annotations
 
+import sys
+import traceback
 from pathlib import Path
 
 from .. import LOGIC_DIR
@@ -36,9 +38,13 @@ class MettaReasoner:
         self.fallback = RulesBaseline()
         self.metta = None
         if HYPERON_AVAILABLE:
-            self.metta = MeTTa()
-            for f in sorted(self.logic_dir.glob("*.metta")):
-                self.metta.run(f.read_text(encoding="utf-8"))
+            try:
+                self.metta = MeTTa()
+                for f in sorted(self.logic_dir.glob("*.metta")):
+                    self.metta.run(f.read_text(encoding="utf-8"))
+            except Exception:
+                traceback.print_exc(file=sys.stderr)
+                self.metta = None
 
     @property
     def active(self) -> bool:
@@ -48,7 +54,11 @@ class MettaReasoner:
     def interpret(
         self, scene: Scene, choice: Choice, state: dict[str, int], companion: Companion
     ) -> Interpretation:
-        result = self.fallback.interpret(scene, choice, state, companion)
-        # TODO: query the loaded AtomSpace rules for a symbolic interpretation.
-        result.source = "metta" if self.active else "metta(fallback:baseline)"
-        return result
+        try:
+            result = self.fallback.interpret(scene, choice, state, companion)
+            # TODO: query the loaded AtomSpace rules for a symbolic interpretation.
+            result.source = "metta" if self.active else "metta(fallback:baseline)"
+            return result
+        except Exception:
+            traceback.print_exc(file=sys.stderr)
+            return RulesBaseline().interpret(scene, choice, state, companion)
