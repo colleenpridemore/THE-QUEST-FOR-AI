@@ -1,5 +1,6 @@
 *.pdf
 poetry.lock
+pyproject.toml
 .env
 .venv
 tests/
