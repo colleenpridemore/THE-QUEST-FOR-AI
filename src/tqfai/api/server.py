@@ -25,6 +25,7 @@ import os
 import re
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
 
 from .. import REPO_ROOT, SCENARIO_DIR, __version__
 from ..companions import CompanionRegistry
@@ -133,6 +134,11 @@ def make_handler(service: GameService):
             self.wfile.write(body)
 
         def _route(self) -> str:
+            query = parse_qs(urlsplit(self.path).query)
+            rewritten_path = query.get("__path")
+            if rewritten_path:
+                return rewritten_path[0].rstrip("/")
+
             path = self.path.split("?")[0].rstrip("/")
             return path[4:] if path.startswith("/api") else path  # "/api/start" -> "/start"
 

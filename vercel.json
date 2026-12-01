@@ -7,11 +7,7 @@
     }
   },
   "rewrites": [
-    { "source": "/api/(.*)", "destination": "/api/index.py" },
-    { "source": "/health", "destination": "/api/index.py" },
-    { "source": "/companions", "destination": "/api/index.py" },
-    { "source": "/scenarios", "destination": "/api/index.py" },
-    { "source": "/start", "destination": "/api/index.py" },
-    { "source": "/choose", "destination": "/api/index.py" }
+    { "source": "/api/(.*)", "destination": "/api/index.py?__path=/$1" },
+    { "source": "/(health|companions|scenarios|start|choose)", "destination": "/api/index.py?__path=/$1" }
   ]
 }
