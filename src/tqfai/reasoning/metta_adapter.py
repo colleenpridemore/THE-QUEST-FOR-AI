@@ -9,6 +9,8 @@ being implemented; at present, user-facing interpretation content is baseline-ba
 
 from __future__ import annotations
 
+import os
+import subprocess
 import sys
 import traceback
 from pathlib import Path
@@ -19,13 +21,54 @@ from ..scenario import Choice, Scene
 from .base import Interpretation
 from .rules_baseline import RulesBaseline
 
-try:
-    from hyperon import MeTTa  # type: ignore
+_hyperon_probe_passed: bool | None = None
 
-    HYPERON_AVAILABLE = True
-except Exception:  # pragma: no cover - depends on environment
-    MeTTa = None
-    HYPERON_AVAILABLE = False
+
+def hyperon_probe_passed() -> bool:
+    """Safely check Hyperon's native runtime before importing it in-process."""
+    global _hyperon_probe_passed
+    if _hyperon_probe_passed is not None:
+        return _hyperon_probe_passed
+
+    if not os.environ.get("VERCEL"):
+        _hyperon_probe_passed = True
+        return True
+
+    try:
+        result = subprocess.run(
+            [sys.executable, "-c", "import hyperon; hyperon.MeTTa()"],
+            timeout=5,
+            capture_output=True,
+            text=True,
+        )
+        if result.returncode != 0:
+            print(
+                "WARNING: Hyperon subprocess probe failed on Vercel "
+                f"(exit code {result.returncode}); falling back to RulesBaseline.",
+                file=sys.stderr,
+            )
+            _hyperon_probe_passed = False
+        else:
+            _hyperon_probe_passed = True
+    except (OSError, subprocess.SubprocessError) as exc:
+        print(
+            f"WARNING: Hyperon subprocess probe could not run on Vercel ({exc}); "
+            "falling back to RulesBaseline.",
+            file=sys.stderr,
+        )
+        _hyperon_probe_passed = False
+    return _hyperon_probe_passed
+
+
+MeTTa = None
+HYPERON_AVAILABLE = False
+if hyperon_probe_passed():
+    try:
+        from hyperon import MeTTa  # type: ignore
+
+        HYPERON_AVAILABLE = True
+    except Exception:
+        traceback.print_exc(file=sys.stderr)
 
 
 class MettaReasoner:

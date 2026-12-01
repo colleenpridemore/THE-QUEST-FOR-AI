@@ -5,6 +5,7 @@ import threading
 import unittest
 import urllib.error
 import urllib.request
+import subprocess
 from contextlib import redirect_stderr
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from io import StringIO
@@ -171,6 +172,23 @@ class AIVoice(unittest.TestCase):
 
 
 class CliAndReasoning(unittest.TestCase):
+    def test_vercel_hyperon_probe_failure_disables_inprocess_import(self):
+        stderr = StringIO()
+        metta_adapter._hyperon_probe_passed = None
+        with patch.dict(os.environ, {"VERCEL": "1"}, clear=False), \
+             patch.object(
+                 metta_adapter.subprocess,
+                 "run",
+                 return_value=subprocess.CompletedProcess([], -6, stdout="", stderr="SIGABRT"),
+             ), \
+             redirect_stderr(stderr):
+            passed = metta_adapter.hyperon_probe_passed()
+
+        self.assertFalse(passed)
+        self.assertIn("Hyperon subprocess probe failed", stderr.getvalue())
+        self.assertIn("falling back to RulesBaseline", stderr.getvalue())
+        metta_adapter._hyperon_probe_passed = None
+
     def test_metta_initialization_failure_falls_back_and_logs(self):
         class BrokenMetta:
             def __init__(self):

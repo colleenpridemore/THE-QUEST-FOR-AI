@@ -7,6 +7,12 @@ environment variable TQFAI_LLM_API_KEY, so only the server can read it.
 import os
 import sys
 
+os.environ.setdefault("HOME", "/tmp")
+if os.environ.get("VERCEL"):
+    os.environ["HOME"] = "/tmp"
+    os.environ["XDG_CONFIG_HOME"] = "/tmp/.config"
+    os.environ["XDG_CACHE_HOME"] = "/tmp/.cache"
+
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src"))
 
 from tqfai.api.server import GameService, make_handler  # noqa: E402
