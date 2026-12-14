@@ -100,3 +100,7 @@ We welcome contributions to scenario writing, companion dialogue, symbolic- reas
 - [Release notes](./docs/RELEASE_NOTES.md)
 - [OmegaHive Staging Validation Report](./docs/STAGING_VALIDATION.md)
 - [IONATION® / AtomSpace architectural milestone](./docs/IONATION_ATOMSPACE_ARCHITECTURAL_MILESTONE.md)
+
+## Licensing & Creator IP Provenance
+
+The public reference implementation and OpenCog Hyperon MeTTa architecture are made available under the [MIT License](./LICENSE). Creator authorship, narrative and brand rights, and the scope of ecosystem reciprocity are recorded in the [Creator Intellectual Property & Provenance Addendum](./IP_ADDENDUM.md). Community contributions remain welcome and do not alter the core foundational authorship credited to Colleen Lillian Pridemore.
