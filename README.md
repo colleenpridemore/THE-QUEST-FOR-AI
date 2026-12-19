@@ -83,7 +83,7 @@ The current adapter initializes the symbolic layer and loads its rules, while it
 - **Project Lead:** Colleen Pridemore
 - **Advisor:** Khellar Crawford — sNET Senior Developer
 - **Collaborators:** James Parser, David Ring
-- **Legacy Systems Guardian:** Kali Jo Fricke Drane Brown
+- **Legacy Systems Steward Being:** Kali Jo Fricke Drane Brown
 
 - **Task Coordination:** Check the BAL Telegram group or open an issue referencing the relevant workstream before starting a new branch.
 
